@@ -162,3 +162,44 @@
 /* toque sem o clarão cinza do navegador; teclado com contorno visível */
 :root .mobile-menu :is(a, button) { -webkit-tap-highlight-color: transparent; }
 :root .mobile-menu :is(a, button):focus-visible { outline: 2px solid var(--mm-navy); outline-offset: -2px; }
+
+/* ===== O MENU NASCE DA NAV (João, 28/11: "melhorar o efeito de abrir e fechar").
+   Começa com o tamanho e o lugar da barra (medidos em site-interactions.js) e
+   se desdobra pra baixo; ao fechar, recolhe de volta pra dentro dela. ===== */
+:root .mobile-menu {
+  top: var(--mm-top, 1rem); right: var(--mm-lado, 1rem); width: var(--mm-larg, calc(100% - 2rem)); max-width: 44rem;
+  max-height: calc(100vh - var(--mm-top, 1rem) - 1rem); max-height: calc(100dvh - var(--mm-top, 1rem) - 1rem);
+  transform: none; opacity: 0;
+  clip-path: inset(0 0 calc(100% - var(--mm-barra, 5.2rem)) 0 round 1.4rem);
+  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.18s ease 0.34s, visibility 0s linear 0.52s;
+}
+:root .mobile-menu.active {
+  transform: none; opacity: 1;
+  clip-path: inset(0 0 0 0 round 2.2rem); /* cantos redondos o caminho todo */
+  transition: clip-path 0.68s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.14s ease, visibility 0s;
+}
+/* topo do cartão igual à barra: logo e botão no mesmo lugar */
+:root .mobile-menu .mobile-menu__header { min-height: var(--mm-barra, 5.2rem); padding: 0 0.6rem 0 1.4rem; align-items: center; }
+:root .mobile-menu .mobile-menu__logo { height: 2.9rem; }
+:root .mobile-menu .mobile-menu__close { background: transparent; box-shadow: none; font-size: 1.9rem; }
+:root .mobile-menu .mobile-menu__close i { display: block; transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); transform: rotate(-90deg); }
+:root .mobile-menu.active .mobile-menu__close i { transform: none; transition-delay: 0.08s; }
+:root .mobile-menu .mobile-menu__nav { padding-top: 0.4rem; }
+/* ao fechar, o conteúdo apaga antes de o cartão terminar de recolher */
+:root .mobile-menu :is(.mobile-menu__nav, .mobile-menu__footer) { transition: opacity 0.22s ease; }
+:root .mobile-menu:not(.active) :is(.mobile-menu__nav, .mobile-menu__footer) { opacity: 0; }
+:root .mobile-menu.active :is(.mobile-menu__links > li, .mobile-menu__footer) { animation-duration: 0.6s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(1) { animation-delay: 0.1s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(2) { animation-delay: 0.135s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(3) { animation-delay: 0.17s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(4) { animation-delay: 0.205s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(5) { animation-delay: 0.24s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(6) { animation-delay: 0.275s; }
+:root .mobile-menu.active .mobile-menu__footer { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  :root .mobile-menu, :root .mobile-menu.active, :root .mobile-menu .mobile-menu__close i, :root .mobile-menu :is(.mobile-menu__nav, .mobile-menu__footer) { transition: none; }
+}
+/* depois de aberto o recorte sai, pra sombra do cartão aparecer */
+:root .mobile-menu.active.is-assentado { clip-path: none; }
+:root .mobile-menu .mobile-menu__service-link { padding-block: 0.7rem; }
+:root .mobile-menu .mobile-menu__footer { padding-bottom: 1.2rem; }

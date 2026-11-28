@@ -100,6 +100,15 @@ const closeBtn = document.getElementById('closeBtn');
 const overlay = document.getElementById('overlay');
 
 function openMenu() {
+  // O cartão nasce do tamanho e no lugar da nav e se desdobra pra baixo
+  const barra = document.querySelector('.navbar__container')?.getBoundingClientRect();
+  if (barra && barra.height) {
+    const lado = document.documentElement.clientWidth - barra.right;
+    mobileMenu.style.setProperty('--mm-top', Math.max(barra.top, 0) + 'px');
+    mobileMenu.style.setProperty('--mm-lado', lado + 'px');
+    mobileMenu.style.setProperty('--mm-larg', barra.width + 'px');
+    mobileMenu.style.setProperty('--mm-barra', barra.height + 'px');
+  }
   mobileMenu.classList.add('active');
   menuBtn.querySelector('i')?.classList.replace('fa-bars', 'fa-xmark');
   overlay.classList.add('active');
@@ -114,6 +123,13 @@ function closeMenu() {
   // pra leitor de tela. Mesma saída do dropdown da navbar, que devolve o foco
   // pro botão que o abriu.
   if (mobileMenu.contains(document.activeElement)) menuBtn.focus();
+  // volta o recorte (sem animar) antes de recolher: de "sem recorte" não há o que interpolar
+  if (mobileMenu.classList.contains('is-assentado')) {
+    mobileMenu.style.transition = 'none';
+    mobileMenu.classList.remove('is-assentado');
+    void mobileMenu.offsetHeight;
+    mobileMenu.style.transition = '';
+  }
   mobileMenu.classList.remove('active');
   menuBtn.querySelector('i')?.classList.replace('fa-xmark', 'fa-bars');
   overlay.classList.remove('active');
@@ -173,6 +189,9 @@ function closeMenu() {
   if (daPagina) abre(daPagina);
 })();
 
+mobileMenu?.addEventListener('transitionend', (e) => {
+  if (e.target === mobileMenu && e.propertyName === 'clip-path' && mobileMenu.classList.contains('active')) mobileMenu.classList.add('is-assentado');
+});
 menuBtn?.addEventListener('click', openMenu);
 closeBtn?.addEventListener('click', closeMenu);
 overlay?.addEventListener('click', closeMenu);
