@@ -1,67 +1,87 @@
-/* ===== MENU DO CELULAR (João, 19/10: "quero o botão de Área do Aluno dentro do
-   menu mobile e o menu mais bonito, vidro transparente com degradê e grainy").
-   O painel antigo (components.css) era navy-900 com dourado no item ativo e
-   fontes antigas. Aqui só peças do site: grão, navy, verde-água, vidro, selo de
-   contorno e o Botão. Escolhida a versão 1, vidro claro (recusadas vidro escuro
-   e cartão flutuante, em backups/menu-mobile-3-versoes.css). O JS
-   (site-interactions.js) é o mesmo. ===== */
+/* ===== MENU DO CELULAR em vidro fosco (João, 27/11: "no fundo de vidro igual na
+   nav, bem clean e bonito"). Cartão flutuante com o mesmo vidro, raio e sombra
+   da nav rolada; só os 6 itens, e os subitens abrem pela seta (o agrupamento é
+   feito em site-interactions.js, sem mudar o HTML das páginas). Substitui o
+   painel lateral de 19/10. ===== */
 
 /* "Área do Aluno" sai da navbar abaixo de 1180px: fica só dentro do menu.
    (O botao.css forçava display:inline-flex em todo Botão e trazia ele de volta.) */
 @media (max-width: 1179px) { :root .navbar .navbar__cta { display: none; } }
 
-/* ---------- base comum às 3 ---------- */
-.mobile-menu {
-  --mm-navy: #003E8E;
-  --mm-teal: #0A66C8;
-  --mm-texto: #003E8E;
-  --mm-suave: #435872;
-  --mm-fio: rgba(0, 62, 142, 0.1);
-  --mm-hover: rgba(0, 62, 142, 0.06);
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  border-left: 0;
-}
-.mobile-menu__header { padding: 1.8rem 2rem 1.2rem; }
-.mobile-menu__logo { height: 3rem; }
-.mobile-menu__close { width: 4.2rem; height: 4.2rem; border: 0; font-size: 1.5rem; }
-.mobile-menu__nav { padding: 0.4rem 1.4rem 2rem; gap: 1.4rem; }
-.mobile-menu__links { gap: 0.2rem; }
-.mobile-menu__link { min-height: 5rem; padding: 1.1rem 1.4rem; border-radius: 1.4rem; font: 500 1.8rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.015em; }
-.mobile-menu__link::after { font-size: 1rem; }
-.mobile-menu__link.is-active::before { content: none; }
-.mobile-menu__divider { display: none; }
-/* títulos dos grupos: o selo de contorno do site */
-.mobile-menu__section-label {
-  display: inline-flex; align-items: center; width: fit-content; margin: 1rem 0 0.6rem 1.2rem; padding: 0.6rem 1.2rem; border-radius: 999px;
-  font: 600 1rem/1.2 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.mobile-menu__service-link { min-height: 4.4rem; padding: 0.8rem 1.4rem; border-radius: 1.2rem; font: 400 1.45rem/1.35 "Instrument Sans", system-ui, sans-serif; }
-.mobile-menu__service-link::before { flex-basis: 0.6rem; width: 0.6rem; height: 1.5px; border-radius: 2px; }
-.mobile-menu__footer { padding: 1.4rem 2rem 2.2rem; }
-/* o Botão padrão, na largura toda */
-:root .mobile-menu .mobile-menu__cta { width: 100%; min-height: 50px; border-radius: 12px; font: 600 1.5rem/1 "Instrument Sans", system-ui, sans-serif; }
-.overlay { background: rgba(0, 33, 82, 0.32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-
-/* ---------- vidro claro (painel lateral) ---------- */
-.mobile-menu {
-  width: 88%; max-width: 38rem;
+:root .mobile-menu {
+  --mm-navy: #002A66; --mm-suave: #14233C; --mm-fio: rgba(255, 255, 255, 0.5);
+  top: 1rem; right: 1rem; bottom: auto; left: auto; width: calc(100% - 2rem); max-width: 40rem;
+  max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+  border: 0; border-radius: 1.8rem; font-family: "Instrument Sans", system-ui, sans-serif;
+  /* vidro (João, 27/11: "mais transparente e mais fosco, mais para vidro mesmo"):
+     pouco branco, desfoque grande, grão e um reflexo na diagonal */
   background:
-    url("../images/grao.png"),
-    radial-gradient(90% 40% at 100% 0%, rgba(var(--teal-rgb), 0.16), transparent 70%),
-    radial-gradient(80% 30% at 0% 100%, rgba(0, 62, 142, 0.08), transparent 70%),
-    linear-gradient(180deg, rgba(249, 249, 250, 0.82), rgba(244, 245, 247, 0.9));
-  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.9);
+    url("../images/grao-hero-suave.png"),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.4) 32%, rgba(255, 255, 255, 0.46) 70%, rgba(255, 255, 255, 0.56) 100%);
+  -webkit-backdrop-filter: blur(52px) saturate(1.8) brightness(1.65); backdrop-filter: blur(52px) saturate(1.8) brightness(1.65);
+  opacity: 0; transform: translateY(-10px) scale(0.98); transform-origin: top right;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
 }
-.mobile-menu .mobile-menu__close { background: rgba(255, 255, 255, 0.7); color: var(--mm-navy); box-shadow: inset 0 0 0 1px rgba(0, 62, 142, 0.1), 0 6px 16px -10px rgba(0, 62, 142, 0.4); }
-.mobile-menu .mobile-menu__link { color: var(--mm-texto); }
-.mobile-menu .mobile-menu__link::after { color: rgba(0, 62, 142, 0.3); }
-.mobile-menu .mobile-menu__link:is(:hover, :active) { background: var(--mm-hover); color: var(--mm-navy); }
-.mobile-menu .mobile-menu__link.is-active { background: rgba(var(--teal-rgb), 0.1); color: var(--mm-teal); }
-.mobile-menu .mobile-menu__link.is-active::after { color: var(--mm-teal); }
-.mobile-menu .mobile-menu__section-label { color: var(--mm-navy); box-shadow: inset 0 0 0 1px rgba(0, 62, 142, 0.28); }
-.mobile-menu .mobile-menu__service-link { color: var(--mm-suave); }
-.mobile-menu .mobile-menu__service-link::before { background: rgba(var(--teal-rgb), 0.45); }
-.mobile-menu .mobile-menu__service-link:is(:hover, :active) { background: var(--mm-hover); color: var(--mm-navy); }
-.mobile-menu .mobile-menu__footer { border-top: 1px solid var(--mm-fio); }
-.mobile-menu .mobile-menu__cta { background: linear-gradient(180deg, #0050B3 0%, #003E8E 100%); color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 62, 142, 0.6); }
+:root .mobile-menu.active {
+  opacity: 1; transform: none;
+  /* a borda do vidro: luz em cima e à esquerda, fio claro em volta */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 28px 70px -28px rgba(0, 33, 82, 0.45);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root .mobile-menu { background: #F7F8FA; } }
+:root .overlay { background: rgba(0, 33, 82, 0.14); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+:root .mobile-menu .mobile-menu__header { padding: 1.4rem 1.4rem 1rem 2.4rem; flex-shrink: 0; }
+:root .mobile-menu .mobile-menu__logo { height: 3.4rem; width: auto; }
+:root .mobile-menu .mobile-menu__close {
+  width: 4.4rem; height: 4.4rem; border: 0; border-radius: 1.2rem; background: transparent; color: var(--mm-navy); font-size: 1.7rem; box-shadow: none;
+}
+:root .mobile-menu .mobile-menu__close:is(:hover, :active) { background: rgba(0, 62, 142, 0.07); transform: none; }
+
+:root .mobile-menu .mobile-menu__nav { padding: 0 1.2rem 0.8rem; gap: 0; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+:root .mobile-menu .mobile-menu__links { gap: 0; }
+:root .mobile-menu .mobile-menu__links > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+:root .mobile-menu .mobile-menu__links > li + li { border-top: 1px solid var(--mm-fio); }
+:root .mobile-menu .mobile-menu__link {
+  min-height: 5rem; padding: 1rem 1.2rem; margin: 0.3rem 0; border-radius: 1.2rem; background: none; color: var(--mm-navy);
+  font: 500 1.65rem/1.25 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.01em;
+}
+:root .mobile-menu .mobile-menu__link::before, :root .mobile-menu .mobile-menu__link::after { content: none; }
+:root .mobile-menu .mobile-menu__link.is-active { background: rgba(255, 255, 255, 0.5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); color: var(--mm-navy); font-weight: 600; }
+:root .mobile-menu .mobile-menu__link:active { background: rgba(0, 62, 142, 0.06); }
+
+/* seta que abre os subitens */
+.mobile-menu__abrir {
+  width: 4.4rem; height: 4.4rem; margin-left: 0.4rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 1.2rem;
+  background: transparent; color: var(--mm-navy); font-size: 1.2rem; cursor: pointer;
+}
+.mobile-menu__abrir i { transition: transform 0.3s ease; }
+.mobile-menu__abrir[aria-expanded="true"] { background: rgba(255, 255, 255, 0.5); }
+.mobile-menu__abrir[aria-expanded="true"] i { transform: rotate(180deg); }
+.mobile-menu__grupo {
+  grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+}
+.mobile-menu__grupo.is-aberto { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.35s ease; }
+.mobile-menu__grupo > ul { min-height: 0; overflow: hidden; }
+.mobile-menu__grupo > ul > li:last-child { padding-bottom: 0.8rem; }
+
+:root .mobile-menu .mobile-menu__service-link {
+  min-height: 4.4rem; padding: 0.9rem 1.2rem 0.9rem 2.4rem; border-radius: 1.1rem; color: var(--mm-suave); font: 400 1.45rem/1.35 "Instrument Sans", system-ui, sans-serif;
+}
+:root .mobile-menu .mobile-menu__service-link::before { content: none; }
+:root .mobile-menu .mobile-menu__service-link:is(:hover, :active) { background: rgba(0, 62, 142, 0.06); color: var(--mm-navy); }
+/* sem JavaScript os grupos seguem abertos, com o rótulo */
+:root .mobile-menu .mobile-menu__section-label {
+  margin: 1.4rem 0 0.4rem 1.2rem; color: var(--mm-navy); font: 600 1.1rem/1.2 "Instrument Sans", system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
+}
+:root .mobile-menu :is(.mobile-menu__divider, [hidden]) { display: none; }
+
+:root .mobile-menu .mobile-menu__footer { padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--mm-fio); }
+:root .mobile-menu .mobile-menu__cta {
+  width: 100%; min-height: 50px; border-radius: 12px; font: 600 1.5rem/1 "Instrument Sans", system-ui, sans-serif;
+  background: linear-gradient(180deg, #0050B3 0%, #003E8E 100%); color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 62, 142, 0.6);
+}
+@media (prefers-reduced-motion: reduce) { :root .mobile-menu, .mobile-menu__grupo, .mobile-menu__abrir i { transition: none; } }

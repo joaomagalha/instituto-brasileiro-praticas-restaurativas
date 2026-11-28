@@ -121,6 +121,52 @@ function closeMenu() {
   menuBtn.setAttribute('aria-expanded', 'false');
   mobileMenu.setAttribute('aria-hidden', 'true');
 }
+// Subitens dentro de cada item (27/11): o HTML traz os grupos soltos abaixo
+// dos 6 links; aqui cada lista vai pra dentro do item de mesmo nome e abre
+// pela seta. Um aberto por vez; o da página atual já vem aberto.
+(function () {
+  const links = mobileMenu?.querySelector('.mobile-menu__links');
+  if (!links) return;
+  const logo = mobileMenu.querySelector('.mobile-menu__logo');
+  if (logo) {
+    logo.removeAttribute('width'); logo.removeAttribute('height');
+    logo.src = logo.getAttribute('src').replace('ibpr-simbolo', 'ibpr-logo-nova');
+  }
+  const grupos = [];
+  const abre = (alvo) => grupos.forEach((g) => {
+    const aberto = g === alvo;
+    g.caixa.classList.toggle('is-aberto', aberto);
+    g.botao.setAttribute('aria-expanded', String(aberto));
+  });
+  const pagina = location.pathname.split('/').pop() || 'index.html';
+  let daPagina = null;
+  mobileMenu.querySelectorAll('.mobile-menu__section-label').forEach((rotulo, i) => {
+    const lista = rotulo.nextElementSibling;
+    const nome = rotulo.textContent.trim();
+    const link = [...links.querySelectorAll('.mobile-menu__link')].find((a) => a.textContent.trim() === nome);
+    if (!link || !lista?.classList.contains('mobile-menu__service-list')) return;
+    const caixa = document.createElement('div');
+    caixa.className = 'mobile-menu__grupo';
+    caixa.id = 'mm-grupo-' + i;
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'mobile-menu__abrir';
+    botao.setAttribute('aria-controls', caixa.id);
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-label', 'Mostrar itens de ' + nome);
+    botao.innerHTML = '<i aria-hidden="true" class="fa-solid fa-chevron-down"></i>';
+    caixa.appendChild(lista);
+    link.parentElement.append(botao, caixa);
+    rotulo.hidden = true;
+    const grupo = { caixa, botao };
+    grupos.push(grupo);
+    botao.addEventListener('click', () => abre(botao.getAttribute('aria-expanded') === 'true' ? null : grupo));
+    const temPagina = [...lista.querySelectorAll('a')].some((a) => (a.getAttribute('href') || '').split('#')[0].split('/').pop() === pagina);
+    if (temPagina || link.classList.contains('is-active')) daPagina = grupo;
+  });
+  if (daPagina) abre(daPagina);
+})();
+
 menuBtn?.addEventListener('click', openMenu);
 closeBtn?.addEventListener('click', closeMenu);
 overlay?.addEventListener('click', closeMenu);
