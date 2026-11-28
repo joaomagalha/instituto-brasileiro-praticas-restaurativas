@@ -154,7 +154,13 @@ function closeMenu() {
     botao.setAttribute('aria-controls', caixa.id);
     botao.setAttribute('aria-expanded', 'false');
     botao.setAttribute('aria-label', 'Mostrar itens de ' + nome);
-    botao.innerHTML = '<i aria-hidden="true" class="fa-solid fa-chevron-down"></i>';
+    /* desenho próprio: o ícone da fonte ficava fora do centro e saía mais ao girar */
+    botao.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    /* a página em que a pessoa está fica marcada também entre os subitens */
+    lista.querySelectorAll('a').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      if (!href.includes('#') && href.split('/').pop() === pagina) a.setAttribute('aria-current', 'page');
+    });
     caixa.appendChild(lista);
     link.parentElement.append(botao, caixa);
     rotulo.hidden = true;

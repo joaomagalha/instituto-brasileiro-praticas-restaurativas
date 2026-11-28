@@ -57,9 +57,9 @@
   width: 4.4rem; height: 4.4rem; margin-left: 0.4rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 1.2rem;
   background: transparent; color: var(--mm-navy); font-size: 1.2rem; cursor: pointer;
 }
-.mobile-menu__abrir i { transition: transform 0.3s ease; }
+.mobile-menu__abrir svg { transition: transform 0.3s ease; }
 .mobile-menu__abrir[aria-expanded="true"] { background: rgba(255, 255, 255, 0.5); }
-.mobile-menu__abrir[aria-expanded="true"] i { transform: rotate(180deg); }
+.mobile-menu__abrir[aria-expanded="true"] svg { transform: rotate(180deg); }
 .mobile-menu__grupo {
   grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; visibility: hidden;
   transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
@@ -84,4 +84,81 @@
   width: 100%; min-height: 50px; border-radius: 12px; font: 600 1.5rem/1 "Instrument Sans", system-ui, sans-serif;
   background: linear-gradient(180deg, #0050B3 0%, #003E8E 100%); color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 62, 142, 0.6);
 }
-@media (prefers-reduced-motion: reduce) { :root .mobile-menu, .mobile-menu__grupo, .mobile-menu__abrir i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :root .mobile-menu, .mobile-menu__grupo, .mobile-menu__abrir svg { transition: none; } }
+
+/* ===== MOVIMENTO E ACABAMENTO (João, 28/11: "abrir e fechar mais suave, refinar
+   mais") ===== */
+/* abre devagar e assenta; fecha um pouco mais rápido, com o conteúdo junto */
+:root .mobile-menu {
+  border-radius: 2.2rem; transform: translateY(-14px) scale(0.965);
+  transition: opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.5s;
+}
+:root .mobile-menu.active {
+  transform: none;
+  transition: opacity 0.45s cubic-bezier(0.25, 0.6, 0.3, 1), transform 0.65s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+}
+:root .overlay { transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+:root .overlay.active { transition: opacity 0.5s ease, visibility 0s; }
+/* o conteúdo não some antes do cartão (era o tranco ao fechar) e entra em cascata curta */
+:root .mobile-menu:not(.active) :is(.mobile-menu__link, .mobile-menu__section-label, .mobile-menu__service-link, .mobile-menu__footer) { opacity: 1; }
+:root .mobile-menu.active :is(.mobile-menu__link, .mobile-menu__section-label, .mobile-menu__service-link, .mobile-menu__footer) { animation: none; }
+@keyframes mm-entra { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+:root .mobile-menu.active :is(.mobile-menu__links > li, .mobile-menu__footer) { animation: mm-entra 0.55s cubic-bezier(0.32, 0.72, 0, 1) both; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(1) { animation-delay: 0.06s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(2) { animation-delay: 0.09s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(3) { animation-delay: 0.12s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(4) { animation-delay: 0.15s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(5) { animation-delay: 0.18s; }
+:root .mobile-menu.active .mobile-menu__links > li:nth-child(6) { animation-delay: 0.21s; }
+:root .mobile-menu.active .mobile-menu__footer { animation-delay: 0.24s; }
+
+/* subitens: a altura abre macia e o texto aparece junto */
+.mobile-menu__grupo { transition: grid-template-rows 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.5s; }
+.mobile-menu__grupo.is-aberto { transition: grid-template-rows 0.55s cubic-bezier(0.32, 0.72, 0, 1); }
+.mobile-menu__grupo > ul { opacity: 0; transition: opacity 0.3s ease; }
+.mobile-menu__grupo.is-aberto > ul { opacity: 1; transition: opacity 0.45s ease 0.1s; }
+.mobile-menu__abrir svg { transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* acabamento: respiro igual nas bordas, fios que somem nas pontas, fechar num
+   disco de vidro e setas mais leves */
+:root .mobile-menu .mobile-menu__header { padding: 1.6rem 1.6rem 1.2rem 2.4rem; }
+:root .mobile-menu .mobile-menu__logo { height: 3.2rem; }
+:root .mobile-menu .mobile-menu__close {
+  width: 4.4rem; height: 4.4rem; border-radius: 50%; font-size: 1.5rem; background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+:root .mobile-menu .mobile-menu__links > li { position: relative; border-top: 0; }
+:root .mobile-menu .mobile-menu__links > li + li::before {
+  content: ""; position: absolute; top: 0; left: 1.2rem; right: 1.2rem; height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45) 18%, rgba(255, 255, 255, 0.45) 82%, rgba(255, 255, 255, 0));
+}
+:root .mobile-menu .mobile-menu__link { border-radius: 1.4rem; margin: 0.4rem 0; }
+.mobile-menu__abrir { border-radius: 50%; font-size: 1.05rem; }
+:root .mobile-menu .mobile-menu__footer { padding: 0.8rem 1.6rem 1.6rem; border-top: 0; }
+:root .mobile-menu .mobile-menu__cta { border-radius: 1.4rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 26px -14px rgba(0, 42, 102, 0.65); }
+@media (prefers-reduced-motion: reduce) {
+  :root .mobile-menu, :root .mobile-menu.active, :root .overlay, :root .overlay.active, .mobile-menu__grupo, .mobile-menu__grupo > ul, .mobile-menu__abrir svg { transition: none; }
+  :root .mobile-menu.active :is(.mobile-menu__links > li, .mobile-menu__footer) { animation: none; }
+}
+
+.mobile-menu__abrir svg { display: block; width: 1.8rem; height: 1.8rem; }
+
+/* revisão antes de publicar (28/11) */
+/* o destaque é da linha inteira (nome + seta), não de dois botões soltos */
+:root .mobile-menu .mobile-menu__links > li::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0.4rem; height: 5rem; border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0); transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+:root .mobile-menu .mobile-menu__links > li:is(:has(> .is-active), :has(> [aria-expanded="true"]))::after {
+  background: rgba(255, 255, 255, 0.46); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+:root .mobile-menu .mobile-menu__link.is-active { background: none; box-shadow: none; }
+.mobile-menu__abrir[aria-expanded="true"] { background: none; }
+/* o fio não encosta na linha destacada */
+:root .mobile-menu .mobile-menu__links > li:is(:has(> .is-active), :has(> [aria-expanded="true"]))::before,
+:root .mobile-menu .mobile-menu__links > li:is(:has(> .is-active), :has(> [aria-expanded="true"])) + li::before { opacity: 0; }
+/* subitem da página atual */
+:root .mobile-menu .mobile-menu__service-link[aria-current="page"] { color: var(--mm-navy); font-weight: 600; background: rgba(255, 255, 255, 0.42); }
+/* toque sem o clarão cinza do navegador; teclado com contorno visível */
+:root .mobile-menu :is(a, button) { -webkit-tap-highlight-color: transparent; }
+:root .mobile-menu :is(a, button):focus-visible { outline: 2px solid var(--mm-navy); outline-offset: -2px; }
