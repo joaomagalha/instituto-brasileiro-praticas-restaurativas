@@ -742,3 +742,25 @@ document.addEventListener('keydown', (e) => {
   }, { threshold: 0.35 });
   cards.forEach(c => obs.observe(c));
 })();
+
+// O Instituto, celular: quem não tem "Conheça a trajetória" ganha um "Ler mais"
+// pra abrir a biografia cortada no cartão compacto. Só aparece até 767 px (CSS).
+(() => {
+  document.querySelectorAll('#fundadores .pessoa-cartao').forEach((cartao, i) => {
+    const bio = cartao.querySelector('.founder__bio');
+    if (!bio || cartao.querySelector('details')) return;
+    bio.id = bio.id || `pessoa-bio-${i + 1}`;
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'pessoa-cartao__mais';
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-controls', bio.id);
+    botao.innerHTML = '<span>Ler mais</span> <i aria-hidden="true" class="fa-solid fa-chevron-down"></i>';
+    botao.addEventListener('click', () => {
+      const aberto = cartao.classList.toggle('is-aberto');
+      botao.setAttribute('aria-expanded', String(aberto));
+      botao.firstElementChild.textContent = aberto ? 'Ler menos' : 'Ler mais';
+    });
+    bio.after(botao);
+  });
+})();

@@ -209,3 +209,26 @@ html.mo .pessoa-cartao--foto-inteira.is-in .pessoa-cartao__foto img { translate:
   :root #fundadores-preview .founder__bio { margin: 0.8rem 0 0; font-size: 1.45rem; line-height: 1.55; max-width: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   :root #fundadores-preview .pessoa-cartao__link { margin-top: 1.4rem; min-height: 46px; justify-content: center; }
 }
+
+/* celular, O Instituto: o mesmo cartão compacto da Home, todos do mesmo
+   tamanho fechados (João, 29/11: "corrija o tamanho dos cards de todas as
+   pessoas"). A biografia abre no próprio cartão: pelo "Conheça a trajetória"
+   ou, em quem não tem trajetória, pelo "Ler mais" (site-interactions.js). */
+.pessoa-cartao__mais { display: none; }
+@media (max-width: 767px) {
+  :root #fundadores .pessoa-cartao { --faixa: 2.8rem; grid-template-columns: 1fr; grid-template-areas: "foto" "texto"; min-height: 0; height: auto; align-content: start; }
+  :root #fundadores .pessoa-cartao__orbita { background-position: 50% 1.6rem; background-size: auto 100%; }
+  :root #fundadores .pessoa-cartao__foto { order: 0; height: 24rem; clip-path: none; overflow: hidden; border-bottom: 1px solid rgba(var(--navy-rgb), 0.08); }
+  :root #fundadores .pessoa-cartao__foto img { top: 1.2rem; bottom: auto; height: 118%; width: auto; max-width: none; object-fit: contain; }
+  :root #fundadores .pessoa-cartao__texto { order: 0; align-items: stretch; padding: 1.6rem 1.8rem 1.4rem; }
+  :root #fundadores .fcard__selo { margin: 0 0 0.8rem; }
+  :root #fundadores .founder__name { font-size: min(2.1rem, 5.3vw); line-height: 1.2; max-width: none; white-space: nowrap; }
+  :root #fundadores .founder__bio { margin: 0.8rem 0 0; min-height: 4.65em; font-size: 1.45rem; line-height: 1.55; max-width: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  :root #fundadores .pessoa-cartao:is(.is-aberto, :has(details[open])) .founder__bio { display: block; min-height: 0; }
+  :root #fundadores .pessoa-cartao .accordion { margin: 1.2rem 0 0; width: 100%; }
+  :root #fundadores .pessoa-cartao__mais { display: flex; }
+  :root #fundadores .pessoa-cartao :is(.accordion__summary, .pessoa-cartao__mais) { align-items: center; gap: 1rem; width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: #0A66C8; font: 600 1.45rem/1.2 var(--font-body); cursor: pointer; }
+  :root #fundadores .pessoa-cartao .pessoa-cartao__mais { margin-top: 1.2rem; border-top: 1px solid rgba(var(--navy-rgb), 0.1); }
+  :root #fundadores .pessoa-cartao .accordion { border: 0; border-top: 1px solid rgba(var(--navy-rgb), 0.1); }
+  :root #fundadores .pessoa-cartao.is-aberto .pessoa-cartao__mais i { transform: rotate(180deg); }
+}
