@@ -1329,7 +1329,7 @@
 @media (prefers-reduced-motion: reduce) { #jr-praticas .leitura__tracos i { opacity: 1; transform: none; transition: none; } }
 @media (max-width: 1023px) { #jr-praticas .leitura__tracos { display: none; } }
 @media (max-width: 767px) {
-  #jr-praticas { background: var(--grao), radial-gradient(120% 300px at 100% 0%, rgba(10, 102, 200, 0.1), transparent 75%), radial-gradient(120% 300px at 0% 100%, rgba(97, 117, 214, 0.1), transparent 75%), var(--papel-claro); }
+  #jr-praticas { background: var(--grao), radial-gradient(120% 300px at 100% 23rem, rgba(10, 102, 200, 0.1), transparent 75%), radial-gradient(120% 300px at 0% calc(100% - 23rem), rgba(97, 117, 214, 0.1), transparent 75%), var(--papel-claro); } /* manchas pra dentro: sem emenda no topo e no pé (28/11) */
   #jr-praticas .leitura__passos { padding-left: 0; }
   #jr-praticas .leitura__passo { padding: 2.4rem 2rem; }
 }
@@ -1408,7 +1408,7 @@
 @media (prefers-reduced-motion: reduce) { .leitura .leitura__tracos i { opacity: 1; transform: none; transition: none; } }
 @media (max-width: 1023px) { .leitura .leitura__tracos { display: none; } }
 @media (max-width: 767px) {
-  .leitura { background: var(--grao), radial-gradient(120% 300px at 100% 0%, rgba(10, 102, 200, 0.1), transparent 75%), radial-gradient(120% 300px at 0% 100%, rgba(97, 117, 214, 0.1), transparent 75%), var(--papel-claro); }
+  .leitura { background: var(--grao), radial-gradient(120% 300px at 100% 23rem, rgba(10, 102, 200, 0.1), transparent 75%), radial-gradient(120% 300px at 0% calc(100% - 23rem), rgba(97, 117, 214, 0.1), transparent 75%), var(--papel-claro); } /* manchas pra dentro: sem emenda no topo e no pé (28/11) */
   .leitura .leitura__passo { padding: 2.4rem 2rem; }
 }
 
