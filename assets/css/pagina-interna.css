@@ -1887,7 +1887,7 @@
 .atuar__item:nth-child(2) { --cor: #EDBA2C; --tom: 237, 186, 44; }
 .atuar__item:nth-child(3) { --cor: #6B6E2A; --tom: 122, 125, 52; }
 .atuar__num { display: inline-flex; align-items: center; gap: 1rem; color: var(--cor); margin-bottom: 1.6rem; }
-.atuar__num::before { content: ""; width: 2.4rem; height: 3px; border-radius: 3px; background: rgb(var(--tom)); }
+/* sem o traço antes do número (João, 29/11) */
 .atuar__item-titulo { padding-bottom: 1.6rem; margin-bottom: 1.6rem; border-bottom: 1px solid rgba(var(--navy-rgb), 0.08); }
 @media (hover: hover) {
   .atuar.is-visible .atuar__item:hover { translate: 0 -4px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 33, 82, 0.05), 0 32px 60px -30px rgba(0, 33, 82, 0.36); }
@@ -1922,7 +1922,7 @@
   background: radial-gradient(80% 90% at 50% 30%, rgba(255, 255, 255, 0.95), rgba(var(--tom), 0.14) 80%), rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(var(--navy-rgb), 0.04); }
 .fint__num { display: inline-flex; align-items: center; gap: 1rem; color: var(--cor); }
-.fint__num::before { content: ""; width: 2.4rem; height: 3px; border-radius: 3px; background: rgb(var(--tom)); }
+/* sem o traço antes do número (João, 29/11) */
 .fint__eixos::before { background: linear-gradient(90deg, rgba(97, 117, 214, 0.5), rgba(237, 186, 44, 0.6), rgba(122, 125, 52, 0.55)); }
 .fint__eixos::after { background: linear-gradient(90deg, transparent, rgba(237, 186, 44, 0.9), transparent); }
 .fint__para { background: var(--grao), radial-gradient(ellipse 70% 140% at 100% 50%, rgba(97, 117, 214, 0.12), transparent 80%), rgba(255, 255, 255, 0.5);
