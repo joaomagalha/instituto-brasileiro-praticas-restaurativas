@@ -1221,12 +1221,8 @@
 }
 
 /* Área do Aluno (20/10/2026): no celular o recorte do meio pegava só a janela; puxa pra pessoa no notebook */
-/* casa nova (27/11): no celular a foto ocupa o alto e some no escuro, com a aluna inteira */
-@media (max-width: 899px) {
-  :root .hero-interna--aluno { background-color: #101216; background-image: none; }
-  :root .hero-interna--aluno .hero-interna__bg img { height: 64%; object-position: 94% 50%;
-    -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
-}
+/* casa nova (27/11): no celular enquadra a aluna */
+@media (max-width: 899px) { :root .hero-interna--aluno .hero-interna__bg img { object-position: 94% 50%; } }
 
 /* ===== ÁREA DO ALUNO (21/10): o cartão "Já é aluno" de Formações com o botão
    desativado (a plataforma ainda não existe) e uma nota curta embaixo; os 3
@@ -1435,12 +1431,10 @@
 .sustenta--apoio .sustenta__pilar:nth-child(4n+4) { --tom: 0, 62, 142; --cor: #003E8E; }
 .sustenta--apoio .sustenta__num { display: flex; align-items: center; gap: 1rem; color: var(--cor); }
 .sustenta--apoio .sustenta__num::after { content: ""; width: 2.4rem; height: 4px; border-radius: 2px; background: rgb(var(--tom)); }
-/* recepção no celular (27/11): a foto ocupa o alto e some no escuro, pro letreiro caber inteiro */
-@media (max-width: 899px) {
-  .hero-interna--instituto { background-color: #101216; background-image: none; }
-  .hero-interna--instituto .hero-interna__bg img { height: 68%; object-position: 78% 50%;
-    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
-}
+/* O Instituto no celular: deitado usa a foto larga no letreiro; em pé tem foto
+   própria (28/11), a foto enche o topo como na Home */
+@media (max-width: 899px) { .hero-interna--instituto .hero-interna__bg img { object-position: 78% 50%; } }
+@media (max-width: 899px) and (orientation: portrait) { .hero-interna--instituto .hero-interna__bg img { object-position: 70% 50%; } }
 
 /* ===== MISSÃO E VISÃO NA IDENTIDADE NOVA (João, 26/11, noite: "background igual nas
    outras seções" e "melhorar o efeito de vidro dos cards"). Fundo claro granulado
@@ -2475,12 +2469,16 @@
 :root :is(.noticia-corpo ~ .mov-noticias, #noticias.mov-noticias) .noticia-card__link[href*="tjgo-se-torna"] .noticia-card__media img { object-fit: contain; object-position: 50% 50%; }
 
 /* ===== AUDITORIA DO CELULAR (27/11) ===== */
-/* 1 e 4: letreiro inteiro nas headers de Práticas e Privacidade */
+/* 1 e 4: Práticas e Privacidade no celular. Em pé têm foto própria (28/11, João:
+   sem o preto em cima e embaixo, igual à Home); deitado, a foto larga no letreiro */
 @media (max-width: 899px) {
-  :root .hero-interna:has(img[src*="praticas-restaurativas-hero"]), :root .hero-interna--neutro:has(img[src*="home-hero"]) { background-color: #101216; background-image: none; }
-  :root .hero-interna .hero-interna__bg img:is([src*="praticas-restaurativas-hero"], [src*="home-hero"]) { height: 66%; -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
   :root .hero-interna .hero-interna__bg img[src*="praticas-restaurativas-hero"] { object-position: 88% 50%; }
   :root .hero-interna .hero-interna__bg img[src*="home-hero"] { object-position: 100% 50%; }
-  /* em Práticas o letreiro fica no alto da foto: desce pra sair de baixo da barra */
-  :root .hero-interna .hero-interna__bg img[src*="praticas-restaurativas-hero"] { translate: 0 6.4rem; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 76%, transparent); }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  :root .hero-interna .hero-interna__bg img:is([src*="praticas-restaurativas-hero"], [src*="home-hero"]) { object-position: 50% 50%; }
+}
+/* deitado: o letreiro de Práticas fica no alto da foto, mostra a partir do topo */
+@media (max-width: 899px) and (orientation: landscape) {
+  :root .hero-interna .hero-interna__bg img[src*="praticas-restaurativas-hero"] { object-position: 88% 0%; }
 }

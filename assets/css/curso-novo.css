@@ -130,11 +130,7 @@
 }
 
 /* foto nova da header (27/11): no celular enquadra a roda */
-@media (max-width: 899px) {
-  :root .hero-interna--foto-escolar { background-color: #101216; background-image: none; }
-  .hero-interna--foto-escolar .hero-interna__bg img { height: 64%; object-position: 90% 50%;
-    -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
-}
+@media (max-width: 899px) { .hero-interna--foto-escolar .hero-interna__bg img { object-position: 90% 50%; } }
 
 /* sai o risco lateral do módulo aberto (vinha do acordeão antigo) */
 .curso--faixas .curso-modulo[open], .curso--faixas .curso-modulo[open] .accordion__summary { border: 0; box-shadow: none; }
@@ -179,12 +175,9 @@
 }
 .faixa__programa--so-acesso { grid-template-columns: minmax(0, 52rem); justify-content: center; }
 
-/* headers com luz nova (27/11): no celular, foto no alto sumindo no escuro,
-   cada uma enquadrada no seu assunto */
+/* headers com luz nova (27/11): no celular a foto enche o topo (28/11, sem o
+   preto), cada uma enquadrada no seu assunto */
 @media (max-width: 899px) {
-  :root :is(.hero-interna--foto-execucao-penal, .hero-interna--foto-pena-justa, .hero-interna--foto-relacoes-trabalho) { background-color: #101216; background-image: none; }
-  :is(.hero-interna--foto-execucao-penal, .hero-interna--foto-pena-justa, .hero-interna--foto-relacoes-trabalho) .hero-interna__bg img { height: 64%;
-    -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
   .hero-interna--foto-execucao-penal .hero-interna__bg img { object-position: 78% 50%; }
   .hero-interna--foto-pena-justa .hero-interna__bg img { object-position: 30% 50%; }
   .hero-interna--foto-relacoes-trabalho .hero-interna__bg img { object-position: 50% 50%; }
