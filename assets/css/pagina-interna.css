@@ -1777,6 +1777,9 @@
   .ori2-item .ori2-item__num { display: none; }
   .ori2-item__linha::after { width: 4rem; }
 }
+/* tablet: a regra antiga dos blocos escondia o número e o texto caía na coluna
+   dele, com 72 px (auditoria de 29/11) */
+@media (min-width: 768px) and (max-width: 1023px) { .ori2-item .ori2-item__num { display: block; } }
 @media (prefers-reduced-motion: reduce) {
   .ori2-js .ori2-item__linha, .ori2-js .ori2-item :is(.ori2-item__num, .ori2-item__cab, .ori2-item__desc) { opacity: 1; transform: none; transition: none; }
 }

@@ -647,3 +647,6 @@
   :root:root:root :is(main, #_) .artigo-card:nth-child(n) .artigo-card__body { min-width: 0; padding: 1.2rem; }
   :root:root:root :is(main, #_) .artigo-card:nth-child(n) .noticia-card__meta { flex-wrap: wrap; gap: 0.4rem 0.8rem; }
 }
+
+/* 320 px: "Todas as formações" quebra em vez de cortar a seta (auditoria 29/11) */
+@media (max-width: 359px) { :root .footer a.footer__link.footer__link--todas { white-space: normal; } }
