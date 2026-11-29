@@ -323,11 +323,18 @@
    carrossel e sem caixas, em backups/sustenta-3-versoes.css). Antes:
    backups/mobile-antes-sustenta.css. ===== */
 @media (max-width: 767px) {
-  /* 60 px + os 56 px da seção vizinha = os ~116 px entre seções do site
-     (João, 28/11: "o espaçamento não está correto") */
-  :root .sustenta { padding: 6rem var(--respiro-bloco, 6px); background: var(--papel-claro); }
-  :root .sustenta .sustenta__cartao { padding: 4.8rem 0 2rem; }
-  :root .sustenta .sustenta__cartao > .container { padding-inline: 1.4rem; }
+  /* cartão no padrão do "Na prática" da Home (João, 29/11, opção A): 24 px dos
+     lados, 56 px em cima e embaixo da seção */
+  :root .sustenta { padding: 5.6rem 2.4rem; background: var(--papel-claro); }
+  /* a sombra do cartão passa por cima da seção de baixo, sem corte reto */
+  :root .sustenta { position: relative; z-index: 1; }
+  /* a última vem antes da chamada final (16 px): completa os 112 de cima */
+  :root .sustenta:has(+ .cta-final) { padding-bottom: 9.6rem; }
+  /* com o cartão mais estreito, o desenho encolhe pra não passar atrás do título */
+  :root .sustenta .sustenta__fundo { background-size: auto 6.4rem; background-position: right 1rem top 0.8rem; }
+  :root .sustenta--empresas .sustenta__fundo { background-size: auto 4.8rem; }
+  :root .sustenta .sustenta__cartao { padding: 2rem 0 1.6rem; }
+  :root .sustenta .sustenta__cartao > .container { padding-inline: 1.6rem; }
   :root .sustenta .sustenta__topo { margin-bottom: 2.8rem; padding-inline: 0.6rem; }
   :root .sustenta .sustenta__pilar { padding: 2.2rem 1.8rem; border-radius: 20px; }
   :root .sustenta .sustenta__cab { margin-bottom: 1.4rem; }
