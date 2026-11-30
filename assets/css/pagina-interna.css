@@ -8,7 +8,7 @@
 .hero-interna {
   --grao-hero: url("../images/grao-hero-suave.webp"); /* só o grão suave (João, 17/10: "muito forte") */
   position: relative; isolation: isolate; display: flex; align-items: flex-end;
-  min-height: min(82svh, 880px);
+  min-height: calc(100svh - 2 * var(--respiro-bloco)); /* mesma altura do topo da Home em todas as páginas (João, 30/11) */
   margin: var(--respiro-bloco) var(--respiro-bloco) 0; border-radius: var(--raio-bloco); overflow: clip;
   background: #002152 var(--hero-lqip, none) center / cover no-repeat; color: #fff;
 }
@@ -95,7 +95,7 @@
       radial-gradient(60% 40% at 50% 90%, rgba(var(--teal-rgb), 0.18) 0%, rgba(var(--teal-rgb), 0) 100%),
       linear-gradient(180deg, rgba(0, 33, 82, 0.38) 0%, rgba(0, 33, 82, 0.1) 35%, rgba(0, 33, 82, 0.24) 100%);
   }
-  .hero-interna { min-height: min(76svh, 660px); } /* mesma altura em todas as páginas internas no celular (João, 18/10) */
+  .hero-interna { min-height: calc(100svh - 2 * var(--respiro-bloco)); } /* mesma altura do topo da Home (João, 30/11) */
   .hero-interna__conteudo { padding-top: 11rem; padding-bottom: 3.2rem; }
   .hero-interna__sub { margin-bottom: 2.8rem; }
   .hero-interna__bg img { object-position: 70% 50%; }
@@ -1245,7 +1245,7 @@
    canto de baixo à esquerda e vai só até o texto (a nav fica limpa, sem o
    azul), altura da tela como a Home, selo de três traços e o par de botões
    branco + vidro. Antes: scratchpad internas/. ===== */
-.hero-interna--home { --veu: 16, 18, 22; min-height: calc(100dvh - 2 * var(--respiro-bloco)); }
+.hero-interna--home { --veu: 16, 18, 22; min-height: calc(100svh - 2 * var(--respiro-bloco)); }
 .hero-interna--home .hero-interna__overlay {
   background: radial-gradient(96% 86% at 0% 100%,
     rgba(var(--veu), 0.88) 0%, rgba(var(--veu), 0.86) 22%, rgba(var(--veu), 0.81) 42%,
@@ -2438,7 +2438,7 @@
 /* notícia: o topo com a mesma altura das outras páginas (João, 27/11: "o
    tamanho não está certo"). No celular vale a altura comum (mobile.css). */
 @media (min-width: 900px) {
-  :root .hero-interna.hero-interna--noticia { min-height: calc(100dvh - 2 * var(--respiro-bloco)); }
+  :root .hero-interna.hero-interna--noticia { min-height: calc(100svh - 2 * var(--respiro-bloco)); }
 }
 
 /* ===== CARD DE NOTÍCIA IGUAL AO DE FORMAÇÃO (João, 27/11): "Continue lendo" e IBPR em Movimento: degradê suave

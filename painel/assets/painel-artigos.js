@@ -236,8 +236,16 @@
     function mostrarPdfAtual(url) {
       if (!url) { $('pdfAtual').hidden = true; return; }
       var nome = String(url).split('/').pop().split('?')[0];
-      $('pdfAtual').innerHTML = '<i aria-hidden="true" class="fa-solid fa-file-pdf"></i> PDF atual: <a href="' +
-        util.escapar(url) + '" rel="noopener" target="_blank">' + util.escapar(decodeURIComponent(nome)) + '</a>. Escolher outro arquivo substitui este.';
+      // só vira link se for endereço de página (30/11/2026, revisão de segurança):
+      // o valor vem do banco, e "javascript:" passaria pelo escape
+      var protocolo = '';
+      try { protocolo = new URL(url, location.href).protocol; } catch (e) {}
+      try { nome = decodeURIComponent(nome); } catch (e) {} // "%" solto no nome não pode travar o formulário
+      var rotulo = util.escapar(nome);
+      var arquivo = protocolo === 'https:' || protocolo === 'http:'
+        ? '<a href="' + util.escapar(url) + '" rel="noopener" target="_blank">' + rotulo + '</a>'
+        : rotulo;
+      $('pdfAtual').innerHTML = '<i aria-hidden="true" class="fa-solid fa-file-pdf"></i> PDF atual: ' + arquivo + '. Escolher outro arquivo substitui este.';
       $('pdfAtual').hidden = false;
     }
 

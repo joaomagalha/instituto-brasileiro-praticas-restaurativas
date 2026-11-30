@@ -298,7 +298,7 @@
    logo abaixo); o HTML e o computador seguem com tudo. Antes:
    backups/mobile-antes-hero-interna.css. ===== */
 @media (max-width: 767px) {
-  :root .hero-interna { min-height: 88svh; }
+  :root .hero-interna { min-height: calc(100svh - 2 * var(--respiro-bloco)); }
   :root .hero-interna__conteudo { padding-top: 12rem; padding-bottom: 3.2rem; }
   :root .hero-interna__overlay {
     background:
