@@ -6,7 +6,7 @@
    que a página continua. Depende do base.css (tokens, grão e navbar). ===== */
 
 .hero-interna {
-  --grao-hero: url("../images/grao-hero-suave.png"); /* só o grão suave (João, 17/10: "muito forte") */
+  --grao-hero: url("../images/grao-hero-suave.webp"); /* só o grão suave (João, 17/10: "muito forte") */
   position: relative; isolation: isolate; display: flex; align-items: flex-end;
   min-height: min(82svh, 880px);
   margin: var(--respiro-bloco) var(--respiro-bloco) 0; border-radius: var(--raio-bloco); overflow: clip;

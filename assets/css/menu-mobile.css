@@ -16,7 +16,7 @@
   /* vidro (João, 27/11: "mais transparente e mais fosco, mais para vidro mesmo"):
      pouco branco, desfoque grande, grão e um reflexo na diagonal */
   background:
-    url("../images/grao-hero-suave.png"),
+    url("../images/grao-hero-suave.webp"),
     linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.4) 32%, rgba(255, 255, 255, 0.46) 70%, rgba(255, 255, 255, 0.56) 100%);
   -webkit-backdrop-filter: blur(52px) saturate(1.8) brightness(1.65); backdrop-filter: blur(52px) saturate(1.8) brightness(1.65);
   opacity: 0; transform: translateY(-10px) scale(0.98); transform-origin: top right;
