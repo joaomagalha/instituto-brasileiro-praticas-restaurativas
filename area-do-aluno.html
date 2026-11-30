@@ -49,7 +49,8 @@
 <link href="assets/css/saida.css?v=p263" rel="stylesheet"/>
 <link href="assets/css/curso.css?v=p263" rel="stylesheet"/>
 <!-- A foto do hero começa a baixar junto com o CSS, antes do layout. -->
-<link as="image" fetchpriority="high" href="assets/images/area-do-aluno-hero.webp?v=3" imagesrcset="assets/images/area-do-aluno-hero-1100.webp?v=3 1100w, assets/images/area-do-aluno-hero.webp?v=3 1920w" imagesizes="100vw" rel="preload" type="image/webp"/>
+<link media="(max-width: 599px) and (orientation: portrait)" as="image" fetchpriority="high" href="assets/images/area-do-aluno-hero-retrato.avif?v=p350" rel="preload" type="image/avif"/>
+<link media="(min-width: 600px), (orientation: landscape)" as="image" fetchpriority="high" href="assets/images/area-do-aluno-hero.webp?v=3" imagesrcset="assets/images/area-do-aluno-hero-1100.webp?v=3 1100w, assets/images/area-do-aluno-hero.webp?v=3 1920w" imagesizes="100vw" rel="preload" type="image/webp"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png"/>
@@ -177,6 +178,7 @@
      página já usava, selo e destaque dourado) -->
 <section aria-label="Área do Aluno" class="hero-interna hero-interna--home hero-interna--aluno" style="--hero-lqip: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAkAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDsmtCjbklYZY9vSs6zltxFpyy4aQw8D1GAB/WtPUix0+VonAYBse/NYGns80Oll4WDKnDZGMcGsnZaDkN1NFF/8oA74rIttbnkvTEbceSCRuGSa19YnRtQPzgNxx0rDaFbe4MjqzAybiVHTr+lYu99DXexv2tws5IClSOoIrOOozeZIpIUIcbicc5qTTpoTM7I5O7Bw3ai/wBMZ4ZJrVd84X5I16MavVxHsy1psjzxs7vu/HI71e2Vzvhu31KHUH+03BMLAkxYzt/w61avor179BPcSxQsTjyvur2Gf0/OhO0e4ptpnUzNmydwNrbj0+prmtKuHVbCNVIDDG7oc5FXjfXLo0YjCI0nJLcgZqO20jTIFhcmaWRTlTIxOPwzgU3Hmd+xLj3KN/p0ja4hMg+zu4HX5s+lWlt5kjkX90Nw4ySeasXFnaSTK4kkWRW3LjIP1FZ17a3y5aHUm68KURsf1qfU0S7FW3sLy0uWndo5EVGwA/f6VuWjSLYRglWlkYt8g5x2z+tY8V81s3l3EC3DBRljwDn2HFXItdt4pUkjhaIKuCuzIP5VCmo6Gri5asat5DYzhGLYkYk/KflNQwak9zd32JmaGJcheozkAf1NOn1m3kkLb15OcNwB+GMVEL2GRGCCHc3B+6OKtVFaxDpu9zVJxnHrUx+aIA0UV0Q2MJbmXPcSpuQMSueh6Uy4UAeYOCRnrRRXPI3iRSHFrMQBk9+/3RTG0qCZ5j5k6FAuNkhHaiioLOPvr+5tp2jWTco/vqDWn5CSaZb3JyHkTcwHTNFFaVElsZU229T/2Q==')">
 <picture class="hero-interna__bg">
+<source media="(max-width: 599px) and (orientation: portrait)" srcset="assets/images/area-do-aluno-hero-retrato.avif?v=p350" type="image/avif"/>
 <source media="(max-width: 899px)" srcset="assets/images/area-do-aluno-hero-1100.webp?v=3" type="image/webp"/>
 <source srcset="assets/images/area-do-aluno-hero.webp?v=3" type="image/webp"/>
 <img alt="" decoding="async" fetchpriority="high" height="1080" src="assets/images/area-do-aluno-hero.jpg?v=3" width="1920"/>

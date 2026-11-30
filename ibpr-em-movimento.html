@@ -50,7 +50,8 @@
 <link href="assets/css/pagina-interna.css?v=p340" rel="stylesheet"/>
 <link href="assets/css/saida.css?v=p263" rel="stylesheet"/>
 <!-- A foto do hero começa a baixar junto com o CSS, antes do layout. -->
-<link as="image" fetchpriority="high" href="assets/images/ibpr-movimento-hero.webp?v=p264" imagesrcset="assets/images/ibpr-movimento-hero-1100.webp?v=p264 1100w, assets/images/ibpr-movimento-hero.webp?v=p264 1920w" imagesizes="100vw" rel="preload" type="image/webp"/>
+<link media="(max-width: 599px) and (orientation: portrait)" as="image" fetchpriority="high" href="assets/images/ibpr-movimento-hero-retrato.avif?v=p350" rel="preload" type="image/avif"/>
+<link media="(min-width: 600px), (orientation: landscape)" as="image" fetchpriority="high" href="assets/images/ibpr-movimento-hero.webp?v=p264" imagesrcset="assets/images/ibpr-movimento-hero-1100.webp?v=p264 1100w, assets/images/ibpr-movimento-hero.webp?v=p264 1920w" imagesizes="100vw" rel="preload" type="image/webp"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png"/>
@@ -179,6 +180,7 @@
      granulada suave, selo, destaque dourado); o "Voltar" saiu -->
 <section aria-label="IBPR em Movimento" class="hero-interna hero-interna--home hero-interna--movimento" style="--hero-lqip: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwAsLJJnzISFB5A61n20aoVMeZIpCSpHbHY1twSQQkoSTlzjHp61WtbWPyI41XftJJyfU+1cslqdKejKMwO8ADPI49BkUDdtnYHaCzZAPWr8umhpkwdmFOMn6f4VAbOZPNMTF8MQ5B9enFJxfQlsE+8x77zWhp/JweRjpRRTY0TQcSNj+9TgSd3PVjRRVoln/9k=')">
 <picture class="hero-interna__bg">
+<source media="(max-width: 599px) and (orientation: portrait)" srcset="assets/images/ibpr-movimento-hero-retrato.avif?v=p350" type="image/avif"/>
 <source media="(max-width: 899px)" srcset="assets/images/ibpr-movimento-hero-1100.webp?v=p264" type="image/webp"/>
 <source srcset="assets/images/ibpr-movimento-hero.webp?v=p264" type="image/webp"/>
 <img alt="" decoding="async" fetchpriority="high" height="1080" src="assets/images/ibpr-movimento-hero.jpg?v=p264" width="1920"/>

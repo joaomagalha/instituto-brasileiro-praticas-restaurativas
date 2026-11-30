@@ -1271,11 +1271,14 @@ function heroDoCurso(f) {
       classe: ` ${nova.classe}`,
       lqip: `${b}.jpg`,
       foto: `<picture class="hero-interna__bg">
+<source media="(max-width: 599px) and (orientation: portrait)" srcset="${b}-retrato.avif?v=p350" type="image/avif"/>
 <source media="(max-width: 899px)" srcset="${b}-1100.webp${v}" type="image/webp"/>
 <source srcset="${b}.webp${v}" type="image/webp"/>
 <img alt="" decoding="async" fetchpriority="high" height="1080" src="${b}.jpg${v}" width="1920"/>
 </picture>`,
-      preload: `<link as="image" fetchpriority="high" href="${b}.webp${v}" imagesrcset="${b}-1100.webp${v} 1100w, ${b}.webp${v} 1920w" imagesizes="100vw" rel="preload" type="image/webp"/>`
+      // celular em pé: recorte vertical do original 4K (30/11), a deitada ficava ampliada quase 4x
+      preload: `<link media="(max-width: 599px) and (orientation: portrait)" as="image" fetchpriority="high" href="${b}-retrato.avif?v=p350" rel="preload" type="image/avif"/>
+<link media="(min-width: 600px), (orientation: landscape)" as="image" fetchpriority="high" href="${b}.webp${v}" imagesrcset="${b}-1100.webp${v} 1100w, ${b}.webp${v} 1920w" imagesizes="100vw" rel="preload" type="image/webp"/>`
     };
   }
   const bruta = String(f.imagem_hero_url || IMAGEM_PADRAO);
