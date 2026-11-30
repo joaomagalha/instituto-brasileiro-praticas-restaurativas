@@ -40,11 +40,54 @@
 <link as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/><noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" rel="stylesheet"/></noscript>
 <!-- AOS 2.3.1 — scroll reveal, CDN, biblioteca aberta -->
 <script>document.documentElement.classList.add('mo')</script>
+<!-- 30/11/2026: tela de abertura (assets/css/abertura.css). Só na 1ª visita da
+     sessão; sai quando a montagem termina e o topo está pronto, no máximo em 3 s. -->
+<script>
+(function () {
+  var r = document.documentElement, ligada = false, teto;
+  try {
+    var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || nav === 'back_forward' ||
+        document.referrer.indexOf(location.origin + '/') === 0 || document.visibilityState !== 'visible' ||
+        sessionStorage.getItem('ibpr-abertura') || !window.Promise) return;
+    sessionStorage.setItem('ibpr-abertura', '1');
+  } catch (e) { return; }
+  ligada = true;
+  r.classList.add('abrindo');
+  function abre() {
+    if (!ligada) return;
+    ligada = false;
+    clearTimeout(teto);
+    r.classList.add('revelando');
+    r.classList.remove('abrindo');
+    setTimeout(function () { r.classList.remove('revelando'); }, 550);
+  }
+  teto = setTimeout(abre, 3000);
+  var montada = new Promise(function (ok) {
+    document.addEventListener('animationend', function (e) { if (e.animationName === 'abre-nome') ok(); });
+  });
+  var pronta = new Promise(function (ok) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var foto = document.querySelector('.hero__foto img'), logo = new Image();
+      logo.src = 'assets/images/ibpr-logo-nova.svg';
+      var esperar = [foto, logo].map(function (i) { return i && i.decode ? i.decode().catch(function () {}) : null; });
+      if (document.fonts) esperar.push(document.fonts.ready);
+      Promise.all(esperar).then(ok, ok);
+    });
+  });
+  Promise.all([montada, pronta]).then(function () { setTimeout(abre, 80); });
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) {
+    addEventListener(t, abre, { once: true, passive: true });
+  });
+  addEventListener('pagehide', function () { ligada = false; r.classList.remove('abrindo', 'revelando'); });
+})();
+</script>
 <!-- Tokens e componentes reais do site (mesma base do design system) -->
 <link href="assets/css/tokens.css?v=p263" rel="stylesheet"/>
 <link href="assets/css/components.css?v=p263" rel="stylesheet"/>
 <link href="assets/css/base.css?v=p263" rel="stylesheet"/>
 <link href="assets/css/motion.css?v=p272" rel="stylesheet"/>
+<link href="assets/css/abertura.css?v=p346" rel="stylesheet"/>
 <link href="assets/css/pilha.css?v=p263" rel="stylesheet"/>
 <link href="assets/css/citacao.css?v=p266" rel="stylesheet"/>
 <link href="assets/css/pessoas.css?v=p337" rel="stylesheet"/>
@@ -111,6 +154,10 @@
 <link href="assets/css/menu-mobile.css?v=p330" rel="stylesheet"/>
 </head>
 <body data-aos-delay="0" data-aos-duration="800" data-aos-easing="ease-out">
+<div class="abertura" aria-hidden="true">
+<svg class="abertura__simbolo" viewBox="608 354 236 312" width="76" height="100" focusable="false"><path class="abertura__peca abertura__peca--amarelo" fill="#edba2c" fill-rule="evenodd" d="M790,456.31 L753,456.49 L748.04,456 L751,455.56 L752,454.65 L754,454.36 L758,452.36 L761,449.64 L762,449.36 L763,448.50 L766,445.46 L766.64,444 L768.36,442 L771.35,436 L771.65,434 L772.35,433 L772.35,408 L771.65,407 L771.35,405 L770.65,404 L770.35,402 L769.36,400 L767.64,398 L767,396.54 L760.46,390 L757,388.36 L755,386.65 L753,386.35 L752,385.65 L750,385.35 L749,384.65 L748,384.50 L670,384.30 L669.50,383 L669.70,359 L671,358.50 L756,358.50 L757,358.65 L758,359.35 L761,359.65 L762,360.35 L765,360.65 L773,364.64 L776,367.36 L777.46,368 L787,377.54 L787.64,379 L789.36,381 L790.64,384 L792.36,386 L793.35,388 L793.65,390 L795.35,393 L795.65,395 L796.35,396 L796.65,399 L797.35,400 L797.65,403 L798.35,404 L798.50,405 L798.50,411 L799.50,414 L799.50,426 L798.50,429 L798.35,435 L797.65,436 L797.35,439 L796.65,440 L796.35,443 L795.65,444 L795.35,446 L790,456.31 Z"/><path class="abertura__peca abertura__peca--azul" fill="#6175d6" fill-rule="evenodd" d="M684,593.30 L659,593.50 L658,593.35 L657,592.65 L654,592.35 L653,591.65 L650,591.35 L649,590.65 L647,590.35 L639,586.36 L637,584.64 L636,584.36 L634,582.64 L632.54,582 L622.50,572 L621.64,571 L621.36,570 L619.64,568 L615.65,560 L615.35,558 L614.65,557 L614.35,555 L613.65,554 L613.50,549 L613.35,548 L612.65,547 L612.50,545 L612.65,542 L613.35,541 L613.50,540 L613.65,535 L614.35,534 L614.65,532 L615.35,531 L615.65,529 L618.64,523 L620.36,521 L621,519.54 L623.36,517 L624,515.54 L630,509.45 L630.35,509 L630.35,508 L624,501.46 L623.36,500 L621,497.46 L620.36,496 L618.64,494 L615.65,488 L615.35,486 L614.65,485 L614.35,483 L613.65,482 L613.35,479 L612.65,478 L612.50,475 L612.50,463 L612.65,462 L613.35,461 L613.65,457 L614.35,456 L614.65,454 L615.35,453 L615.65,451 L617.64,447 L621.36,442 L621.64,441 L625,437.46 L625.64,436 L628,433.50 L630.46,432 L634,428.64 L635,428.36 L640,424.64 L642,423.65 L644,423.35 L647,421.65 L652,420.35 L653,419.65 L657,419.35 L658,418.65 L659,418.50 L736,418.70 L736.50,420 L736.50,422 L736.50,455 L736,456.30 L711,456.30 L710.50,455 L710.50,445 L710.30,444 L709,443.50 L666,443.50 L665,443.65 L664,444.35 L660,444.65 L659,445.35 L657,445.65 L656,446.35 L654,446.65 L652,447.64 L650,449.36 L649,449.64 L643.64,455 L643.36,456 L641.64,458 L639.65,462 L639.35,465 L638.65,466 L638.50,467 L638.65,473 L639.35,474 L639.65,477 L643,483.46 L648.54,489 L650,489.64 L652,491.36 L656,493.35 L658,493.65 L659,494.35 L662,494.65 L663,495.35 L664,495.50 L669,495.70 L669.50,497 L669.35,520 L668,521.35 L663,521.50 L662,521.65 L661,522.35 L658,522.65 L650,526.64 L643.50,533 L642.64,534 L640.65,538 L640.35,541 L639.65,542 L639.50,546 L639.65,547 L640.35,548 L640.65,551 L642.64,555 L646,559.50 L647,560.36 L648,560.64 L651,563.36 L657,566.35 L659,566.65 L660,567.35 L666,567.65 L667,568.35 L668,568.50 L684,568.70 L684.50,570 L684.50,572 L684.50,592 L684,593.30 Z"/><path class="abertura__peca abertura__peca--oliva" fill="#7a7d34" fill-rule="evenodd" d="M736,662.30 L712,662.50 L711,662.30 L710.50,661 L710.70,457 L712,456.50 L797,456.50 L798,456.65 L799,457.35 L802,457.65 L803,458.35 L805,458.65 L806,459.35 L808,459.65 L814,462.64 L817,465.36 L818,465.64 L826.50,474 L827.36,475 L827.64,476 L830.36,479 L835.35,489 L835.65,491 L836.35,492 L836.65,494 L837.35,495 L837.65,497 L838.35,498 L838.65,503 L839.35,504 L839.50,505 L839.50,531 L839.35,532 L838.65,533 L838.35,537 L837.65,538 L837.35,540 L836.65,541 L836.35,543 L835.65,544 L835.35,546 L832.36,552 L830.64,554 L830.36,555 L828.64,557 L828,558.46 L817,569.36 L816,569.64 L814,571.36 L811,572.64 L809,574.36 L807,575.35 L805,575.65 L802,577.35 L799,577.65 L798,578.35 L795,578.65 L794,579.35 L789,579.50 L788,579.65 L787,580.35 L785.70,580 L785.50,556 L786,554.70 L788,554.35 L789,553.65 L792,553.35 L793,552.65 L795,552.35 L799,550.36 L801,548.64 L802.46,548 L807.36,543 L807.64,542 L809.36,540 L812.35,534 L812.65,531 L813.35,530 L813.50,529 L813.50,507 L813.35,506 L812.65,505 L812.35,503 L811.65,502 L811.35,500 L810.36,498 L808.64,496 L808.36,495 L801,487.64 L800,487.36 L798,485.64 L796,484.65 L794,484.35 L793,483.65 L791,483.35 L790,482.65 L738,482.50 L736.70,483 L736.50,660 L736.30,662 L736,662.30 Z"/></svg>
+<svg class="abertura__nome" viewBox="890 454 547 211" width="108" height="42" focusable="false"><image href="assets/images/ibpr-logo-nova.svg" x="605" y="351" width="838" height="407"/></svg>
+</div>
 <!-- filtro do vidro líquido do menu suspenso (menu.css, só Chrome/Edge) -->
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute;width:0;height:0;overflow:hidden" width="0"><filter color-interpolation-filters="sRGB" height="100%" id="vidro-liquido" width="100%" x="0%" y="0%"><feTurbulence baseFrequency="0.007 0.011" numOctaves="2" result="ruido" seed="7" type="fractalNoise"/><feGaussianBlur in="ruido" result="ruidoSuave" stdDeviation="2"/><feDisplacementMap in="SourceGraphic" in2="ruidoSuave" scale="45" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
