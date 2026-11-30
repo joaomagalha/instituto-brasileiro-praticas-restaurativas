@@ -42,7 +42,7 @@ const FONTES_PRELOAD = ["instrument-sans-latin-1.woff2", "plus-jakarta-sans-lati
 
 // classes que só aparecem em tempo de execução e que o PurgeCSS não acha no texto
 const SAFELIST = {
-  standard: [/^is-/, /^aos/, /^mo$/, /^sem-aos$/, /^em-tela$/, /^rodando$/, /^pausa$/, /^scrolled$/, /^ativo$/, /^aberto$/, /^visivel$/],
+  standard: [/^is-/, /^aos/, /^mo$/, /^sem-aos$/, /^abrindo$/, /^revelando$/, /^montando$/, /^abertura/, /^em-tela$/, /^rodando$/, /^pausa$/, /^scrolled$/, /^ativo$/, /^aberto$/, /^visivel$/],
   greedy: [/data-aos/, /data-formato/, /data-folhas/, /data-passo/, /data-pos/, /data-topo/, /aria-/],
 };
 
