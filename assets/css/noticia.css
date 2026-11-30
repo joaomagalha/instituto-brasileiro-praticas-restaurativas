@@ -133,7 +133,7 @@
    antigo com granulado"). Sai o grão forte; entra o papel com grão claro e
    manchas azul e lavanda, como nas outras páginas. O texto fica direto no
    fundo: o João não gostou da folha branca. */
-.noticia-corpo { --grao: url("../images/grao-claro.png");
+.noticia-corpo { --grao: url("../images/grao-claro.webp");
   padding: clamp(4.8rem, 6vw, 8rem) 0 clamp(6.4rem, 7vw, 9.6rem);
   background: var(--grao),
     radial-gradient(46vw 28vw at 96% 6%, rgba(10, 102, 200, 0.10), transparent 74%),

@@ -40,7 +40,7 @@
 
 /* Propósito: granulado mais suave (João, 26/11) */
 :root #proposito {
-  --grao: url("../images/grao-claro.png");
+  --grao: url("../images/grao-claro.webp");
   --fundo-granulado: var(--grao), var(--mancha-verde), var(--mancha-ouro), var(--papel-claro);
 }
 
@@ -218,7 +218,7 @@
 :root #formacoes .fcard .fcard__btn.fcard__btn--claro:hover { background: rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 1px rgba(var(--navy-rgb), 0.34); }
 :root #formacoes .fcard .fcard__btn:not(.fcard__btn--claro) { min-height: 50px; padding: 0 2.4rem; }
 /* cards: degradê suave vindo da direita, grão leve, borda e sombra como no Propósito */
-:root #formacoes .fcard { --grao: url("../images/grao-claro.png"); --tom-mancha: rgba(var(--teal-rgb), 0.24); --tom-base: #FAFAFB; }
+:root #formacoes .fcard { --grao: url("../images/grao-claro.webp"); --tom-mancha: rgba(var(--teal-rgb), 0.24); --tom-base: #FAFAFB; }
 :root #formacoes .fcard:nth-of-type(4n+2) { --tom-mancha: rgba(237, 186, 44, 0.3); }
 :root #formacoes .fcard:nth-of-type(4n+3) { --tom-mancha: rgba(21, 71, 135, 0.22); }
 :root #formacoes[data-formato="a"] .fcard {
@@ -233,7 +233,7 @@
 
 /* ===== COMO ATUAMOS DA HOME no mesmo padrão (26/11, João) ===== */
 :root #solucoes-preview {
-  --grao: url("../images/grao-claro.png");
+  --grao: url("../images/grao-claro.webp");
   --mancha-verde: radial-gradient(36vw 30vw at 100% 12%, rgba(var(--teal-rgb), 0.15), rgba(127, 157, 196, 0.07) 45%, transparent 76%);
   --mancha-ouro: radial-gradient(40vw 24vw at 0% 100%, rgba(237, 186, 44, 0.17), rgba(237, 186, 44, 0.07) 45%, transparent 76%);
   background: var(--grao), var(--mancha-verde), var(--mancha-ouro), var(--papel-claro);
@@ -262,7 +262,7 @@
    menor, grão leve, selo de três traços sem pílula e botão de vidro. Só CSS:
    os cartões são gerados pelo painel (build/gerar.mjs). ===== */
 :root .founders--cartoes .founders__header .founders__emblem { height: 3.2rem; width: auto; }
-:root .founders--cartoes .pessoa-cartao, :root .founders--cartoes .pessoa-cartao__arco { --grao: url("../images/grao-claro.png"); }
+:root .founders--cartoes .pessoa-cartao, :root .founders--cartoes .pessoa-cartao__arco { --grao: url("../images/grao-claro.webp"); }
 :root .founders--cartoes .fcard__selo > span:first-child {
   display: inline-flex; align-items: center; gap: 1.2rem; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--color-navy) !important;
 }
@@ -397,7 +397,7 @@
 :root :is(#catalogo, #outras-formacoes) .fcard .fcard__btn.fcard__btn--claro:hover { background: rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 1px rgba(var(--navy-rgb), 0.34); }
 :root :is(#catalogo, #outras-formacoes) .fcard .fcard__btn:not(.fcard__btn--claro) { min-height: 50px; padding: 0 2.4rem; }
 /* cards: degradê suave vindo da direita, grão leve, borda e sombra como no Propósito */
-:root :is(#catalogo, #outras-formacoes) .fcard { --grao: url("../images/grao-claro.png"); --tom-mancha: rgba(var(--teal-rgb), 0.24); --tom-base: #FAFAFB; }
+:root :is(#catalogo, #outras-formacoes) .fcard { --grao: url("../images/grao-claro.webp"); --tom-mancha: rgba(var(--teal-rgb), 0.24); --tom-base: #FAFAFB; }
 :root :is(#catalogo, #outras-formacoes) .fcard:nth-of-type(4n+2) { --tom-mancha: rgba(237, 186, 44, 0.3); }
 :root :is(#catalogo, #outras-formacoes) .fcard:nth-of-type(4n+3) { --tom-mancha: rgba(21, 71, 135, 0.22); }
 :root :is(#catalogo, #outras-formacoes)[data-formato="a"] .fcard {

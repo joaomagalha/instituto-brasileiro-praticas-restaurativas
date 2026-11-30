@@ -2,7 +2,7 @@
    formacao-ambiente-escolar.html, pro João aprovar antes de ir pro molde.
    Faixas de largura cheia, claras, alternando grão e branco; vidro com grão e
    cores da logo (lavanda, amarelo, oliva). Nenhum tamanho de fonte novo. */
-.curso.curso--faixas { --grao: url("../images/grao-claro.png"); padding: 0; background: var(--papel-claro); }
+.curso.curso--faixas { --grao: url("../images/grao-claro.webp"); padding: 0; background: var(--papel-claro); }
 .curso--faixas .curso__main { display: block; }
 .curso--faixas .faixa { padding: clamp(6.4rem, 7vw, 10rem) 0; scroll-margin-top: 9rem; }
 .curso--faixas .faixa--porque, .curso--faixas .faixa--eixos { background: var(--grao),

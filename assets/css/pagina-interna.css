@@ -1287,7 +1287,7 @@
    com bolinhas e a aurora dourada. Só #jr-praticas: Educação, Justiça e
    Empresas seguem como estavam. Antes: scratchpad internas/. ===== */
 #jr-praticas {
-  --grao: url("../images/grao-claro.png");
+  --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     radial-gradient(42vw 30vw at 100% 6%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
     radial-gradient(44vw 26vw at 0% 100%, rgba(97, 117, 214, 0.12), rgba(97, 117, 214, 0.04) 45%, transparent 76%),
@@ -1341,7 +1341,7 @@
    (lavanda, amarelo, oliva e o azul do site; o marinho da logo "puxava pro roxo").
    Só a faixa principal; Educação, Justiça e Empresas (.sustenta--apoio) seguem
    como estavam. Antes: scratchpad internas/pagina-interna-antes-sustenta.css. ===== */
-.sustenta:not(.sustenta--apoio) { --grao: url("../images/grao-claro.png"); }
+.sustenta:not(.sustenta--apoio) { --grao: url("../images/grao-claro.webp"); }
 .sustenta:not(.sustenta--apoio) .sustenta__cartao {
   background: var(--grao),
     radial-gradient(42vw 30vw at 100% 0%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
@@ -1372,7 +1372,7 @@
    traços que acendem (3 ou 5, um por passo) e passos em cards, e as faixas de
    apoio com os cards nas cores da logo. Ordem das cores, repetindo: lavanda,
    amarelo, oliva, azul do site. Antes: scratchpad internas/*-antes-faixas.*. ===== */
-.leitura { --grao: url("../images/grao-claro.png");
+.leitura { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     radial-gradient(42vw 30vw at 100% 6%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
     radial-gradient(44vw 26vw at 0% 100%, rgba(97, 117, 214, 0.12), rgba(97, 117, 214, 0.04) 45%, transparent 76%),
@@ -1413,7 +1413,7 @@
 }
 
 /* faixas de apoio (Educação, Justiça, Empresas) */
-.sustenta--apoio { --grao: url("../images/grao-claro.png"); }
+.sustenta--apoio { --grao: url("../images/grao-claro.webp"); }
 .sustenta--apoio .sustenta__cartao {
   background: var(--grao),
     radial-gradient(42vw 30vw at 100% 0%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
@@ -1443,7 +1443,7 @@
    direita, contorno por sombra interna); quadro da ilustração em vidro leve e as
    peças de dentro no branco fosco do .mi-card; chips da Missão nas cores da logo.
    Antes: scratchpad instituto/pagina-interna-antes-mv2.css. ===== */
-.mv2 { --grao: url("../images/grao-claro.png");
+.mv2 { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     radial-gradient(42vw 30vw at 100% 6%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
     radial-gradient(44vw 26vw at 0% 100%, rgba(97, 117, 214, 0.12), rgba(97, 117, 214, 0.04) 45%, transparent 76%),
@@ -1515,7 +1515,7 @@
    segundos, prévia em 2 linhas, ilustração menor e sem vão. Cores dos 4 blocos:
    lavanda, amarelo, oliva e o azul do site (--tom pro fundo, --cor pro texto).
    Antes: scratchpad instituto/pagina-interna-antes-orienta.css. ===== */
-.orienta { --grao: url("../images/grao-claro.png"); padding-top: clamp(2.4rem, 3vw, 4rem);
+.orienta { --grao: url("../images/grao-claro.webp"); padding-top: clamp(2.4rem, 3vw, 4rem);
   background: var(--grao),
     radial-gradient(42vw 30vw at 100% 6%, rgba(10, 102, 200, 0.1), rgba(127, 157, 196, 0.04) 45%, transparent 76%),
     radial-gradient(44vw 26vw at 0% 100%, rgba(97, 117, 214, 0.12), rgba(97, 117, 214, 0.04) 45%, transparent 76%),
@@ -1639,7 +1639,7 @@
    a um com a leitura (abordagem.js marca data-passo), como em Práticas; o fio
    ao lado do texto sai. Motion: selo, título e traços assentam em ordem, depois
    os parágrafos. Antes: scratchpad instituto/*-antes-abordagem.*. ===== */
-.abordagem { --grao: url("../images/grao-claro.png"); --assenta: cubic-bezier(0.16, 1, 0.3, 1);
+.abordagem { --grao: url("../images/grao-claro.webp"); --assenta: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--grao), radial-gradient(44vw 28vw at 100% 100%, rgba(10, 102, 200, 0.1), rgba(127, 157, 196, 0.04) 45%, transparent 76%), var(--papel-claro); }
 .abordagem__cartao { align-items: center; max-width: 112rem; margin: 0 auto; }
 .abordagem__texto { padding: 0; max-width: 56rem; }
@@ -1793,7 +1793,7 @@
    (ibpr-marca-clara.svg, a mesma dos cartões das pessoas) cortada no canto
    direito, atrás da ação. Sem tamanho de fonte novo.
    Antes: scratchpad instituto/pagina-interna-antes-convite.css. ===== */
-.convite { --grao: url("../images/grao-claro.png");
+.convite { --grao: url("../images/grao-claro.webp");
   position: relative; isolation: isolate; overflow: hidden;
   gap: 2.4rem clamp(3.2rem, 5vw, 6.4rem); padding: clamp(3.2rem, 3.8vw, 4.8rem) clamp(2.8rem, 4.4vw, 5.6rem);
   background: var(--grao), radial-gradient(ellipse 70% 130% at 100% 50%, rgba(97, 117, 214, 0.2) 0, rgba(97, 117, 214, 0.08) 45%, transparent 80%), rgba(255, 255, 255, 0.38);
@@ -1847,7 +1847,7 @@
    suaves azul do site (10,102,200) e lavanda da logo (97,117,214), alternando
    de lado ao longo das 4 seções, sem emenda, e o pé volta ao papel liso antes
    da chamada final. ===== */
-.atuar-trilha { --grao: url("../images/grao-claro.png");
+.atuar-trilha { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     linear-gradient(180deg, transparent calc(100% - 6vw), var(--papel-claro) 100%),
     radial-gradient(48vw 13% at 96% 6%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
@@ -1872,7 +1872,7 @@
    e desfoque forte por trás. Como o alto do card fica sobre a foto escura, o
    desfoque clareia um pouco o que passa por trás (brightness) pro título azul
    continuar legível. ===== */
-.atuar__item { --grao: url("../images/grao-claro.png");
+.atuar__item { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     radial-gradient(ellipse 90% 120% at 100% 0%, rgba(97, 117, 214, 0.14) 0, rgba(97, 117, 214, 0.05) 45%, transparent 80%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.42) 100%);
@@ -1906,7 +1906,7 @@
    cartões nas cores da logo; (4) a faixa "Desenvolvidas para" no mesmo vidro,
    ícones nas 4 cores; (5) menos sobra embaixo.
    Antes: scratchpad atuamos/pagina-interna-antes-fint.css. ===== */
-.fint { --grao: url("../images/grao-claro.png"); padding-bottom: clamp(6.4rem, 7vw, 9.6rem);
+.fint { --grao: url("../images/grao-claro.webp"); padding-bottom: clamp(6.4rem, 7vw, 9.6rem);
   background: var(--grao),
     linear-gradient(180deg, transparent calc(100% - 6vw), var(--papel-claro) 100%),
     radial-gradient(44vw 26vw at 100% 4%, rgba(10, 102, 200, 0.12), rgba(127, 157, 196, 0.05) 45%, transparent 76%),
@@ -2038,7 +2038,7 @@
    atrás da mini-tela nas cores da logo (sai verde-água e dourado); (5) a
    mini-tela troca o verde-água pelo azul do site e o dourado pelo amarelo.
    Antes: scratchpad atuamos/pagina-interna-antes-aluno.css. ===== */
-.aluno { --grao: url("../images/grao-claro.png");
+.aluno { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     linear-gradient(180deg, var(--papel-claro) 0, transparent 22%),
     radial-gradient(48vw 22vw at 92% 50%, rgba(10, 102, 200, 0.11), rgba(127, 157, 196, 0.04) 45%, transparent 76%),
@@ -2088,7 +2088,7 @@
    arredondados; (3) a frente ("Rede") e o círculo do "Ler notícia" na cor do
    cartão; (4) o cartão sobe de leve no hover; (5) "Receber publicações" no
    botão de vidro do site. Antes: scratchpad atuamos/pagina-interna-antes-noticias.css. ===== */
-.mov-noticias { --grao: url("../images/grao-claro.png");
+.mov-noticias { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     linear-gradient(180deg, transparent calc(100% - 6vw), var(--papel-claro) 100%),
     radial-gradient(46vw 22vw at 100% 6%, rgba(10, 102, 200, 0.11), rgba(127, 157, 196, 0.04) 45%, transparent 76%),
@@ -2160,7 +2160,7 @@
    título, resumo de 3 linhas, palavras-chave, autores e o botão azul padrão.
    Só CSS: a lista continua vindo do painel (gerarArtigos). Sem tamanho de
    fonte novo. Antes: scratchpad atuamos/pagina-interna-antes-artigos.css. ===== */
-#artigos { --grao: url("../images/grao-claro.png");
+#artigos { --grao: url("../images/grao-claro.webp");
   background: var(--grao),
     linear-gradient(180deg, transparent calc(100% - 6vw), var(--papel-claro) 100%),
     radial-gradient(46vw 22vw at 100% 10%, rgba(10, 102, 200, 0.11), rgba(127, 157, 196, 0.04) 45%, transparent 76%),
@@ -2389,7 +2389,7 @@
    e o progresso no rodapé. */
 :root .aluno-passos { padding: clamp(7.2rem, 8vw, 11.2rem) 0; background: var(--grao),
     radial-gradient(46vw 24vw at 92% 8%, rgba(10, 102, 200, 0.09), transparent 74%),
-    radial-gradient(44vw 24vw at 6% 96%, rgba(97, 117, 214, 0.09), transparent 74%), var(--papel-claro); --grao: url("../images/grao-claro.png"); }
+    radial-gradient(44vw 24vw at 6% 96%, rgba(97, 117, 214, 0.09), transparent 74%), var(--papel-claro); --grao: url("../images/grao-claro.webp"); }
 :root .aluno-passos .container > .curso__main { display: block; max-width: none; }
 :root .aluno-passos .curso-aluno__topo { display: grid; justify-items: start; gap: var(--espaco-titulo-subtitulo, 16px); max-width: none; margin: 0 0 clamp(3.6rem, 4.4vw, 5.6rem); text-align: left; }
 :root .aluno-passos .curso-eixos-palco { padding-top: 0; }
@@ -2446,7 +2446,7 @@
    selo de três traços e botão azul padrão. */
 :root :is(.noticia-corpo ~ .mov-noticias, #noticias.mov-noticias) .noticias__lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
 :root :is(.noticia-corpo ~ .mov-noticias, #noticias.mov-noticias) .noticias__lista .noticia-card { --tom: 10, 102, 200; grid-column: auto; margin: 0; padding: 0; overflow: clip; border: 0; border-radius: var(--raio-bloco);
-  background: url("../images/grao-claro.png"), radial-gradient(ellipse 82% 130% at 100% 50%, rgba(var(--tom), 0.24) 0, rgba(var(--tom), 0.24) 38%, transparent 82%), #FAFAFB;
+  background: url("../images/grao-claro.webp"), radial-gradient(ellipse 82% 130% at 100% 50%, rgba(var(--tom), 0.24) 0, rgba(var(--tom), 0.24) 38%, transparent 82%), #FAFAFB;
   box-shadow: inset 0 0 0 1px rgba(var(--navy-rgb), 0.08), 0 1px 3px rgba(14, 24, 63, 0.04), 0 22px 50px -26px rgba(14, 24, 63, 0.26); }
 :root :is(.noticia-corpo ~ .mov-noticias, #noticias.mov-noticias) .noticias__lista .noticia-card:nth-child(3n+2) { --tom: 237, 186, 44; }
 :root :is(.noticia-corpo ~ .mov-noticias, #noticias.mov-noticias) .noticias__lista .noticia-card:nth-child(3n) { --tom: 97, 117, 214; }

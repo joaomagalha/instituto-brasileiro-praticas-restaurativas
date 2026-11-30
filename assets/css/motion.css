@@ -740,7 +740,7 @@ main { counter-reset: secao; }
    (árvore e cobogó) quase limpo. Grão claro + escuro pra aparecer no navy. ===== */
 /* 16/10 manhã: João achou forte ainda; manchas ~10% mais leves no desktop e
    ~15% no iPad/celular (mais que isso o texto perde contraste), grão pela metade (grao-hero*.png). */
-.hero--video { --grao-hero: url("../images/grao-hero.png"), url("../images/grao-hero-suave.webp"); }
+.hero--video { --grao-hero: url("../images/grao-hero.webp"), url("../images/grao-hero-suave.webp"); }
 /* Overlay simples (João, 25/11): um véu neutro só atrás do texto, que some antes
    da logo, e uma faixa leve no topo pra nav. Sem manchas azuis, teal nem grão.
    O anterior está em prototipo/backups/motion-antes-overlay-2026-11-25.css. */

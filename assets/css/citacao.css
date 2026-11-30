@@ -29,13 +29,13 @@
 .citacao-cartao::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    url("../images/grao-hero.png"),
+    url("../images/grao-hero.webp"),
     radial-gradient(58% 62% at 50% 52%, rgba(0, 33, 82, 0.52) 0%, rgba(0, 33, 82, 0.36) 48%, rgba(0, 33, 82, 0.1) 80%, rgba(0, 33, 82, 0) 100%);
 }
 @media (max-width: 640px) {
   .citacao-cartao::before {
     background:
-      url("../images/grao-hero.png"),
+      url("../images/grao-hero.webp"),
       radial-gradient(100% 64% at 50% 50%, rgba(0, 33, 82, 0.58) 0%, rgba(0, 33, 82, 0.44) 58%, rgba(0, 33, 82, 0.14) 100%);
   }
 }
@@ -142,13 +142,13 @@
    de véu, só pra o texto ler (27/11) */
 :is(.citacao-cartao--cta-praticas, .citacao-cartao--cta-instituto, .citacao-cartao--cta-aluno)::before {
   background:
-    url("../images/grao-hero.png"),
+    url("../images/grao-hero.webp"),
     radial-gradient(58% 62% at 50% 52%, rgba(0, 33, 82, 0.62) 0%, rgba(0, 33, 82, 0.46) 48%, rgba(0, 33, 82, 0.12) 80%, rgba(0, 33, 82, 0) 100%);
 }
 @media (max-width: 640px) {
   :is(.citacao-cartao--cta-praticas, .citacao-cartao--cta-instituto, .citacao-cartao--cta-aluno)::before {
     background:
-      url("../images/grao-hero.png"),
+      url("../images/grao-hero.webp"),
       radial-gradient(100% 64% at 50% 50%, rgba(0, 33, 82, 0.64) 0%, rgba(0, 33, 82, 0.5) 58%, rgba(0, 33, 82, 0.18) 100%);
   }
 }
@@ -157,12 +157,12 @@
 @media (min-width: 641px) and (max-width: 1279px) {
   .citacao-cartao::before {
     background:
-      url("../images/grao-hero.png"),
+      url("../images/grao-hero.webp"),
       radial-gradient(76% 64% at 50% 52%, rgba(0, 33, 82, 0.54) 0%, rgba(0, 33, 82, 0.4) 52%, rgba(0, 33, 82, 0.12) 82%, rgba(0, 33, 82, 0) 100%);
   }
   :is(.citacao-cartao--cta-praticas, .citacao-cartao--cta-instituto, .citacao-cartao--cta-aluno)::before {
     background:
-      url("../images/grao-hero.png"),
+      url("../images/grao-hero.webp"),
       radial-gradient(76% 64% at 50% 52%, rgba(0, 33, 82, 0.64) 0%, rgba(0, 33, 82, 0.5) 52%, rgba(0, 33, 82, 0.14) 82%, rgba(0, 33, 82, 0) 100%);
   }
 }

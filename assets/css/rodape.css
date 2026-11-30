@@ -6,7 +6,7 @@
 .footer.footer--rod {
   animation: none;
   padding: clamp(4rem, 6vw, 6.4rem) 0 clamp(2.4rem, 3vw, 3.2rem);
-  background: url("../images/grao-hero.png"), radial-gradient(60rem 40rem at 90% 10%, rgba(var(--teal-rgb), 0.3), transparent 62%), radial-gradient(50rem 30rem at 0% 100%, rgba(237, 186, 44, 0.14), transparent 62%), linear-gradient(160deg, #002152 0%, #052F66 60%, #093D81 100%);
+  background: url("../images/grao-hero.webp"), radial-gradient(60rem 40rem at 90% 10%, rgba(var(--teal-rgb), 0.3), transparent 62%), radial-gradient(50rem 30rem at 0% 100%, rgba(237, 186, 44, 0.14), transparent 62%), linear-gradient(160deg, #002152 0%, #052F66 60%, #093D81 100%);
 }
 .footer--rod .rodape__fale { display: inline-flex; margin-top: 2rem; }
 .footer--rod .footer__legal { color: rgba(255, 255, 255, 0.74); } /* 0,55 dava 4,2 sobre o petróleo */
@@ -81,7 +81,7 @@
    Antes: scratchpad mov/rodape-antes.css. ===== */
 .footer.footer--rod {
   background:
-    url("../images/grao-hero.png"),
+    url("../images/grao-hero.webp"),
     radial-gradient(56rem 36rem at 92% 0%, rgba(10, 102, 200, 0.55), transparent 64%),
     radial-gradient(48rem 32rem at 0% 100%, rgba(97, 117, 214, 0.38), transparent 64%),
     linear-gradient(160deg, #003E8E 0%, #00347A 50%, #002152 100%);
@@ -116,7 +116,7 @@
    vidro sem realçar cor; a logo apagada fica */
 .footer.footer--rod {
   background:
-    url("../images/grao-hero.png"),
+    url("../images/grao-hero.webp"),
     radial-gradient(56rem 36rem at 92% 0%, rgba(10, 102, 200, 0.2), transparent 64%),
     radial-gradient(48rem 32rem at 0% 100%, rgba(97, 117, 214, 0.14), transparent 64%),
     linear-gradient(160deg, #002152 0%, #00285F 55%, #002F6E 100%);
@@ -150,7 +150,7 @@
 .footer.footer--rod .footer__cartao { padding: clamp(2.8rem, 3.2vw, 4rem); }
 .footer.footer--rod {
   background:
-    url("../images/grao-hero.png"),
+    url("../images/grao-hero.webp"),
     radial-gradient(60rem 40rem at 94% 0%, rgba(10, 102, 200, 0.42), rgba(10, 102, 200, 0.12) 45%, transparent 70%),
     radial-gradient(52rem 34rem at 0% 100%, rgba(97, 117, 214, 0.3), rgba(97, 117, 214, 0.08) 45%, transparent 70%),
     linear-gradient(160deg, #0A4596 0%, #003A85 45%, #002B66 100%);
@@ -168,7 +168,7 @@
    azul só, discreta, no alto à direita; a lavanda sai */
 .footer.footer--rod {
   background:
-    url("../images/grao-hero.png"),
+    url("../images/grao-hero.webp"),
     radial-gradient(64rem 42rem at 92% 0%, rgba(30, 110, 200, 0.24), rgba(30, 110, 200, 0.06) 50%, transparent 72%),
     linear-gradient(160deg, #003276 0%, #00285F 50%, #001F4C 100%);
 }

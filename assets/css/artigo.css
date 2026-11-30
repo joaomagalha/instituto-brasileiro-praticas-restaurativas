@@ -232,7 +232,7 @@
 /* ===== ARTIGO NO MESMO PADRÃO DA NOTÍCIA (João, 27/11): papel claro com grão
    leve, texto de leitura sem cartão (resumo e "Como citar" separados só por
    linha), botões em par. */
-:root .artigo-corpo-secao { --grao: url("../images/grao-claro.png");
+:root .artigo-corpo-secao { --grao: url("../images/grao-claro.webp");
   padding-top: clamp(4.8rem, 6vw, 8rem);
   background: var(--grao),
     radial-gradient(46vw 28vw at 96% 3%, rgba(10, 102, 200, 0.10), transparent 74%),

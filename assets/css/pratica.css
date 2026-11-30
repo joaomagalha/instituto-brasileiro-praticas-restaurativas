@@ -186,7 +186,7 @@ html.mo .pratica-palco.is-in .pv-palco__texto > :nth-child(n+4) { transition-del
    ponto azul), sombra do arco mais macia e etiqueta no vidro da nav. Vídeo
    reencodado do original do Decildo (576x1024, era 480x854 a 414 kbps).
    Antes: scratchpad pv/pratica.css. ===== */
-.pratica-palco { --grao: url("../images/grao-claro.png"); }
+.pratica-palco { --grao: url("../images/grao-claro.webp"); }
 .pv-palco__fundo i:nth-child(1) { background: var(--grao),
   radial-gradient(58% 82% at 100% 62%, rgba(10, 102, 200, 0.16), transparent 74%),
   linear-gradient(135deg, #EDF1F6 0%, #E7EDF4 55%, #DCE5F0 100%); }

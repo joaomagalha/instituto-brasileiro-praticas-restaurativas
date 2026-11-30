@@ -63,7 +63,7 @@ body { background: var(--color-paper); }
 }
 
 :root {
-  --grao-claro: url("../images/grao-claro.png");
+  --grao-claro: url("../images/grao-claro.webp");
   --grao-suave: url("../images/grao-suave.png");
 }
 
