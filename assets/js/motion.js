@@ -8,9 +8,16 @@
   var cit = document.querySelector('.quote-mark__text');
   if (cit) {
     var palavras = cit.textContent.trim().split(/\s+/);
-    cit.innerHTML = palavras.map(function (p, i) {
-      return '<span class="palavra" style="--i:' + i + '">' + p + '</span>';
-    }).join(' ');
+    // o texto vem do painel: cada palavra entra como texto, nunca como HTML
+    cit.textContent = '';
+    palavras.forEach(function (p, i) {
+      var s = document.createElement('span');
+      s.className = 'palavra';
+      s.style.setProperty('--i', i);
+      s.textContent = p;
+      if (i) cit.appendChild(document.createTextNode(' '));
+      cit.appendChild(s);
+    });
     var spans = cit.querySelectorAll('.palavra');
     for (var i = 0; i < spans.length - 1; i++) {
       if (spans[i].textContent === 'um' && /^caminho/.test(spans[i + 1].textContent)) {

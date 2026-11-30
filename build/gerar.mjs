@@ -177,7 +177,9 @@ async function esperarSupabase(nome, tentativa, motivo) {
 function esc(t) {
   return String(t ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+    // "{{" vindo do banco não pode virar marcador do molde (29/11)
+    .replace(/\{\{/g, '&#123;&#123;');
 }
 
 /* Link com seta num círculo (visual novo, 20/10/2026): onde o desenho novo
@@ -288,8 +290,10 @@ function limparUrlFonte(bruta) {
      o link dava 404.
    - Caminho do próprio site ("formacao-x.html", "assets/docs/y.pdf") passa. */
 function urlSegura(bruta) {
-  const t = String(bruta || '').trim();
-  if (!t || t.startsWith('//')) return '';
+  // tira os caracteres de controle (tab, quebra de linha, \x01) antes de olhar o
+  // esquema: o navegador os ignora e "java<tab>script:" viraria "javascript:"
+  const t = String(bruta || '').replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  if (!t || /^[\\/]{2}/.test(t) || t.startsWith('/\\')) return '';
   if (/^(https?:\/\/|mailto:)/i.test(t)) return t;
   if (/^[a-z][a-z0-9+.-]*:/i.test(t)) return '';
   if (/^www\./i.test(t) || /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(br|com|org|net|gov|jus|edu|int|info|io)(\/|$)/i.test(t)) return 'https://' + t;
@@ -1402,7 +1406,7 @@ const PROVEDOR = {
    idêntico ao ser lido (< é só a forma longa de "<"). */
 function comoScript(obj) {
   return '<script type="application/ld+json">\n' +
-    JSON.stringify(obj, null, 2).replace(/</g, '\\u003c') +
+    JSON.stringify(obj, null, 2).replace(/</g, '\\u003c').replace(/\{\{/g, '\\u007b\\u007b') +
     '\n</script>';
 }
 
@@ -1618,7 +1622,8 @@ async function gerarFormacoes(cfg) {
    o HTML de "&quot;" numa citação inteira, e a página fica mais difícil de
    ler pra quem for dar manutenção. Para atributo continua valendo o esc(). */
 function escConteudo(t) {
-  return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\{\{/g, '&#123;&#123;'); // não vira marcador do molde
 }
 
 /* O ÚNICO código aceito nos textos escritos pelo Instituto: *palavra* vira
