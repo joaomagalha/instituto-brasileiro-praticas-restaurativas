@@ -127,7 +127,12 @@ function copiar(de, para) {
     let { h, chave } = htmls[p];
     let primeiro = true;
     const pre = raizAbs.has(p) ? "/" : "";
-    h = h.replace(/<!--CSSBUNDLE-->\n?/g, () => (primeiro ? ((primeiro = false), `<link href="${pre}${nomeBundle.get(chave)}" rel="stylesheet"/>\n`) : ""));
+    // Home: o CSS vai dentro do HTML, sem pedido que segure o primeiro desenho
+    // (aviso do PageSpeed, 30/11/2026). Os caminhos "../" passam a partir da raiz.
+    const marca = p === "index.html"
+      ? () => `<style>${fs.readFileSync(path.join(DIST, nomeBundle.get(chave)), "utf8").replace(/url\((["']?)\.\.\//g, "url($1assets/")}</style>\n`
+      : () => `<link href="${pre}${nomeBundle.get(chave)}" rel="stylesheet"/>\n`;
+    h = h.replace(/<!--CSSBUNDLE-->\n?/g, () => (primeiro ? ((primeiro = false), marca()) : ""));
     if (htmls[p].fontePrincipal) {
       const preloads = FONTES_PRELOAD.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${pre}assets/fonts/${f}" crossorigin/>`).join("\n");
       h = h.replace(`<link href="${FONTE_PRINCIPAL}" rel="stylesheet"/>`, preloads);
