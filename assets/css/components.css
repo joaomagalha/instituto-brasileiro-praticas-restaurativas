@@ -5054,7 +5054,7 @@ html.sem-aos [data-aos] { opacity: 1 !important; transform: none !important; }
 .artigo-corpo .prose--artigo blockquote { margin: var(--space-xl) 0; padding: 0.2rem 0 0.2rem var(--space-lg); background: none; border-radius: 0; }
 .artigo-corpo .prose--artigo blockquote p { font-size: 1.7rem; line-height: 1.75; font-style: normal; color: var(--color-navy); }
 .artigo-corpo .prose--artigo ul, .artigo-corpo .prose--artigo ol { font-size: 1.7rem; line-height: 1.7; }
-.artigo-corpo .prose--artigo .artigo-notas { font-size: 1.4rem !important; line-height: 1.6; padding-left: 2.8rem; }
+.artigo-corpo .prose--artigo .artigo-notas { font-size: 1.4rem !important; line-height: 1.6; padding-left: 2.8rem; list-style: decimal outside; }
 .artigo-corpo .prose--artigo .artigo-notas li { color: var(--color-mist); }
 .artigo-corpo .prose--artigo .artigo-notas li::marker { color: var(--color-teal); }
 .artigo-corpo .artigo-autores { margin-bottom: var(--space-xl); }

@@ -49,13 +49,13 @@
   // a navbar anima margem e tamanho (400ms) ao entrar/sair do .scrolled:
   // segue quadro a quadro até 600ms depois do último gatilho, depois para
   var ate = 0, rodando = false;
-  // no celular o botão fica sobre a margem do texto: some ao descer lendo e
-  // volta ao subir (no computador fica sempre à vista)
-  var cel = window.matchMedia('(max-width: 767px)'), ultimoY = window.scrollY;
+  // o botão fica sobre o começo do texto: some ao descer lendo e volta ao subir
+  // (01/12: no computador também; antes ficava sempre à vista e tapava os títulos)
+  var ultimoY = window.scrollY;
   function recolhe() {
     var y = window.scrollY;
     if (Math.abs(y - ultimoY) < 6) return;
-    a.classList.toggle('is-recolhido', cel.matches && y > ultimoY && y > 160);
+    a.classList.toggle('is-recolhido', y > ultimoY && y > 160);
     ultimoY = y;
   }
   function segue() {

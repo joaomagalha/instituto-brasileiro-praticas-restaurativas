@@ -35,6 +35,7 @@
   opacity: 0; transition: opacity 0.35s ease, filter 0.3s ease;
 }
 .voltar.is-visivel { opacity: 1; visibility: visible; transform: none; }
+.voltar.is-visivel.is-recolhido { opacity: 0; visibility: hidden; transform: translateY(-8px); }
 .voltar:hover { background-color: rgba(255, 255, 255, 0.92); }
 .voltar:focus-visible { outline: 2px solid var(--v-navy); outline-offset: 3px; }
 

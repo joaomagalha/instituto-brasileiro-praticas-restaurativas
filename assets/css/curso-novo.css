@@ -102,7 +102,7 @@
   background: var(--grao), linear-gradient(180deg, rgba(var(--tom), 0.24), rgba(var(--tom), 0.04) 62%), #fff;
   box-shadow: inset 0 0 0 1px rgba(var(--tom), 0.28), 0 30px 56px -36px rgba(0, 33, 82, 0.42); }
 .curso--faixas .curso-eixo__face::before { left: 0; right: 0; width: auto; height: 5px; border-radius: 0; }
-.curso--faixas .curso-eixo__face .faixa__ico { background: var(--cor); color: #fff; margin-bottom: auto; box-shadow: 0 14px 26px -14px rgba(var(--tom), 1); }
+.curso--faixas .curso-eixo__face .faixa__ico { background: var(--cor); color: #fff; margin-bottom: 0; box-shadow: 0 14px 26px -14px rgba(var(--tom), 1); }
 .curso--faixas .curso-eixo__num { position: absolute; right: 2.8rem; top: 2.8rem; margin: 0; color: var(--cor); opacity: 0.5; }
 .curso--faixas .curso-eixo__chave { margin-top: 3.2rem; }
 

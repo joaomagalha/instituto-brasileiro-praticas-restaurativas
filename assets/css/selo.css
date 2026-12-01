@@ -409,7 +409,7 @@
 
 /* celular: o selo do card fica em cima da foto escurecida, então vai em
    branco e sem moldura (27/11) */
-@media (max-width: 899px) {
+@media (max-width: 767px) {
   :root :is(#formacoes, #catalogo, #outras-formacoes) .fcard__selo > span:first-child { color: #fff !important; background: none !important; box-shadow: none !important; border: 0 !important; outline: 0 !important; }
 }
 
