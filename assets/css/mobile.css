@@ -472,9 +472,9 @@
 /* Como Atuamos da Home no celular: foto grande com painel de vidro fosco por
    etapa (opção A escolhida pelo João, 27/11). O computador não muda. */
 @media (max-width: 767px) {
-  :root #solucoes-preview .atua { gap: 1.4rem; counter-reset: etapa; }
+  :root #solucoes-preview .atua { gap: 1.4rem; }
   :root #solucoes-preview .atua-andar {
-    --cor: #003E8E; --num: #fff; counter-increment: etapa;
+    --cor: #003E8E; --num: #fff;
     display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 24rem auto; gap: 0; align-items: stretch;
   }
   :root #solucoes-preview .atua-andar:nth-of-type(2) { --cor: #6175D6; }
@@ -496,9 +496,13 @@
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
   }
   :root #solucoes-preview .atua-andar__texto::before {
-    content: "0" counter(etapa); display: inline-block; padding: 0.6rem 0.9rem; border-radius: 0.7rem;
+    content: "01"; display: inline-block; padding: 0.6rem 0.9rem; border-radius: 0.7rem;
     font: 700 1.1rem/1 var(--font-body); color: var(--num); background: var(--cor);
   }
+  /* 01/12/2026 (João): número escrito em cada cartão; o contador do CSS saía "00" no celular dele */
+  :root #solucoes-preview .atua-andar:nth-of-type(2) .atua-andar__texto::before { content: "02"; }
+  :root #solucoes-preview .atua-andar:nth-of-type(3) .atua-andar__texto::before { content: "03"; }
+  :root #solucoes-preview .atua-andar:nth-of-type(4) .atua-andar__texto::before { content: "04"; }
   :root #solucoes-preview .atua-andar__titulo { margin: 1rem 0 0.6rem; line-height: 1.15; }
   :root #solucoes-preview .atua-andar__desc { margin: 0 0 0.4rem; color: #30435E; }
   :root #solucoes-preview .atua-andar__link {
