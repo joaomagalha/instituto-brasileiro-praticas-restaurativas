@@ -78,7 +78,37 @@ window.IBPR.painel = (function () {
   /* -------------------------------------------------------------------
      Mensagens na tela
      ------------------------------------------------------------------- */
+  /* Erro junto do campo (01/12/2026): no celular o aviso do alto ficava fora
+     da tela e a pessoa tocava em "Publicar" sem ver o motivo. Quem valida
+     chama aviso() e logo depois focus() no campo; por isso o campo é lido no
+     instante seguinte. */
+  function limparErroCampo() {
+    var antigos = document.querySelectorAll('.campo__erro');
+    for (var i = 0; i < antigos.length; i++) {
+      var campo = antigos[i].parentNode.querySelector('[aria-invalid]');
+      if (campo) { campo.removeAttribute('aria-invalid'); campo.removeAttribute('aria-describedby'); }
+      antigos[i].remove();
+    }
+  }
+
+  function marcarCampo(texto) {
+    var campo = document.activeElement;
+    if (!campo || !/^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName) || !campo.closest('#telaForm .campo')) return;
+    limparErroCampo();
+    var p = document.createElement('p');
+    p.className = 'campo__erro';
+    p.id = 'erroCampo';
+    p.setAttribute('role', 'alert');
+    p.textContent = texto;
+    campo.insertAdjacentElement('afterend', p);
+    campo.setAttribute('aria-invalid', 'true');
+    campo.setAttribute('aria-describedby', p.id);
+    campo.addEventListener('input', limparErroCampo, { once: true });
+    campo.scrollIntoView({ block: 'center' });
+  }
+
   function aviso(texto, tipo) {
+    if (!tipo || tipo === 'erro') setTimeout(function () { marcarCampo(texto); }, 0);
     var el = $('msg');
     if (!el) return;
     el.className = 'painel-msg painel-msg--' + (tipo || 'erro');
@@ -88,6 +118,7 @@ window.IBPR.painel = (function () {
   }
 
   function limparAviso() {
+    limparErroCampo();
     var el = $('msg');
     if (el) el.hidden = true;
   }

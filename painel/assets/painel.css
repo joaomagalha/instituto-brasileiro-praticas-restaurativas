@@ -377,6 +377,7 @@ body.painel {
 .campo input[type="password"],
 .campo input[type="url"],
 .campo input[type="date"],
+.campo input[type="number"],
 .campo input[type="file"],
 .campo select,
 .campo textarea {
@@ -996,3 +997,216 @@ body.painel {
 .painel-item__icone { display: grid; place-items: center; width: 100%; height: 100%; color: var(--color-navy-mid); font-size: 2.2rem; background: linear-gradient(150deg, var(--color-mist-bg), var(--color-paper)); }
 .campo__arquivo { margin-top: var(--space-xs); font-size: 1.3rem; color: var(--color-navy-mid); }
 .campo__arquivo a { color: var(--color-teal); }
+
+/* =====================================================================
+   IDENTIDADE NOVA (01/12/2026): o painel veste o mesmo visual do site
+   (base.css, botao.css, selo.css). Só aparência; as telas não mudam.
+   ===================================================================== */
+:root {
+  --font-body:    "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-titulo:  "Plus Jakarta Sans", system-ui, sans-serif;
+  --painel-linha: rgba(var(--navy-rgb), 0.1);
+  --painel-sombra: 0 1px 3px rgba(0, 33, 82, 0.04), 0 18px 40px -28px rgba(0, 33, 82, 0.28);
+}
+
+/* Títulos */
+.painel-cabeca h1,
+.painel-login h1,
+.painel-pagina__nome,
+.painel-bloco__titulo,
+.painel-item__titulo,
+.painel-guia__titulo,
+.painel-vazio strong {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+/* Selo acima do título: os três traços nas cores da logo */
+.painel-cabeca .overline {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--color-navy);
+  margin-bottom: var(--space-xs);
+}
+.painel-cabeca .overline::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 1.6rem;
+  background:
+    linear-gradient(var(--logo-lavanda) 0 0) 0    0 / 4px 100% no-repeat,
+    linear-gradient(var(--logo-amarelo) 0 0) 7px  0 / 4px 100% no-repeat,
+    linear-gradient(var(--logo-oliva)   0 0) 14px 0 / 4px 100% no-repeat;
+}
+
+/* ---- Barra do topo: clara, como o menu do site rolado ---- */
+.painel-topbar {
+  background: #fff;
+  color: var(--color-navy);
+  box-shadow: 0 10px 34px -20px rgba(0, 33, 82, 0.35), 0 0 0 1px var(--painel-linha);
+}
+.painel-topbar__marca { color: var(--color-navy); }
+.painel-topbar__logo { height: 4.2rem; }
+.painel-topbar__nome { color: var(--color-navy-mid); padding-left: 1rem; border-left: 1px solid rgba(var(--navy-rgb), 0.2); }
+.painel-topbar__aba { color: var(--color-navy-mid); }
+.painel-topbar__aba:hover,
+.painel-topbar__aba.is-ativa { color: var(--color-navy); }
+.painel-topbar__aba:focus-visible { outline-color: var(--color-navy); }
+.painel-topbar__site { color: var(--color-navy); border-color: rgba(var(--navy-rgb), 0.18); border-radius: 10px; }
+.painel-topbar__site:hover { color: var(--color-navy); border-color: var(--color-navy); background: var(--color-paper); }
+.painel-conta__botao { color: var(--color-navy); }
+.painel-conta__botao:hover,
+.painel-conta__botao[aria-expanded="true"] { background: rgba(var(--navy-rgb), 0.07); color: var(--color-navy); }
+.painel-conta__botao:focus-visible,
+.painel-topbar__site:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+.painel-conta__avatar { background: var(--color-navy); color: #fff; }
+.painel-conta__menu { border-radius: 1.4rem; border-color: var(--painel-linha); }
+
+@media (min-width: 960px) {
+  .painel-topbar { top: 0.8rem; margin: 0.8rem 1.2rem 0; border-radius: 1.8rem; }
+  .painel-sumario { top: 9.2rem; }
+  [data-sumario] { scroll-margin-top: 9.2rem; }
+}
+@media (max-width: 959px) {
+  .painel-topbar { border-radius: 0 0 1.4rem 1.4rem; }
+}
+@media (max-width: 719px) {
+  .painel-topbar__logo { height: 3.2rem; }
+  .painel-topbar__nome { border-left: 0; padding-left: 0; }
+}
+
+/* ---- Cartões, listas e avisos ---- */
+.painel-card,
+.painel-item,
+.painel-texto,
+.painel-guia,
+.painel-sumario {
+  border-color: var(--painel-linha);
+  border-radius: 1.8rem;
+  box-shadow: var(--painel-sombra);
+}
+.painel-guia { border-left: 3px solid var(--color-gold); }
+.painel-guia__titulo::before { border-color: var(--color-navy); }
+.painel-pagina__nome { border-bottom: 1px solid rgba(var(--navy-rgb), 0.18); }
+.painel-item__foto, .campo__previa, .campo__entendi, .painel-avancado, .painel-msg { border-radius: 12px; }
+.painel-vazio { border-radius: 1.8rem; border-color: rgba(var(--navy-rgb), 0.22); }
+.selo { border-radius: var(--radius-pill); }
+@media (max-width: 959px) { .painel-sumario { border-radius: 0; box-shadow: none; } }
+
+/* ---- Campos ---- */
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"],
+.campo input[type="url"],
+.campo input[type="date"],
+.campo input[type="number"],
+.campo input[type="file"],
+.campo select,
+.campo textarea,
+.painel-texto textarea {
+  border-radius: 12px;
+  border-color: rgba(var(--navy-rgb), 0.18);
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.painel-texto textarea:focus {
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(var(--navy-rgb), 0.18);
+}
+
+/* ---- Botões: o formato do site (botao.css cuida do azul cheio) ---- */
+:root body.painel .btn { min-height: 48px; border-radius: 12px; font: 600 1.5rem/1 var(--font-body); letter-spacing: 0; }
+:root body.painel .btn.btn--sm { min-height: 40px; padding: 0 1.6rem; border-radius: 10px; font-size: 1.35rem; }
+:root body.painel .btn:is(.btn--outline, .btn--fantasma, .btn--perigo) {
+  background: #fff;
+  border: 0;
+  color: var(--color-navy);
+  box-shadow: inset 0 0 0 1px rgba(var(--navy-rgb), 0.22), 0 1px 2px rgba(var(--navy-rgb), 0.04);
+}
+:root body.painel .btn.btn--fantasma { color: var(--color-navy-mid); box-shadow: inset 0 0 0 1px rgba(var(--navy-rgb), 0.14); }
+:root body.painel .btn:is(.btn--outline, .btn--fantasma):hover { background: var(--color-paper); color: var(--color-navy); box-shadow: inset 0 0 0 1px var(--color-navy); }
+:root body.painel .btn.btn--perigo { color: var(--color-danger); box-shadow: inset 0 0 0 1px rgba(166, 67, 46, 0.35); }
+:root body.painel .btn.btn--perigo:hover { background: rgba(166, 67, 46, 0.08); box-shadow: inset 0 0 0 1px var(--color-danger); }
+
+/* ---- Login e nova senha: a parede com a logo, a mesma do topo do site ---- */
+.painel-login { background: #e6e2de; }
+.painel-login .painel-card { border: 0; box-shadow: 0 1px 3px rgba(0, 33, 82, 0.06), 0 30px 60px -30px rgba(0, 33, 82, 0.4); }
+.painel-login h1 { font-size: 2.4rem; }
+.painel-login__link a { color: var(--color-navy); }
+.painel-login__link a:hover { border-bottom-color: var(--color-navy); }
+
+/* computador: cartão à esquerda, a logo é a da parede */
+@media (min-width: 900px) and (orientation: landscape) {
+  .painel-login {
+    justify-items: start;
+    padding-left: clamp(3.2rem, 6vw, 12rem);
+    background-image: url("../../assets/images/home-hero.webp?v=p361");
+    background-image: image-set(url("../../assets/images/home-hero.avif?v=p361") type("image/avif"), url("../../assets/images/home-hero.webp?v=p361") type("image/webp"));
+    background-size: cover;
+    background-position: 60% 50%;
+  }
+  .painel-login .painel-card { width: min(40rem, 38vw); min-width: 34rem; }
+  .painel-login__marca { display: none; }
+}
+/* em pé (celular e iPad): logo da parede no alto, cartão embaixo */
+@media (orientation: portrait) {
+  .painel-login {
+    background-image: url("../../assets/images/home-hero-celular.webp?v=p361");
+    background-image: image-set(url("../../assets/images/home-hero-celular.avif?v=p361") type("image/avif"), url("../../assets/images/home-hero-celular.webp?v=p361") type("image/webp"));
+    background-size: max(100%, 56.25vh) auto;
+    background-position: 50% 0;
+    background-repeat: no-repeat;
+    align-content: end;
+    padding: calc(max(177.78vw, 100vh) * 0.4) var(--space-md) var(--space-md);
+  }
+  .painel-login__marca { display: none; }
+}
+
+/* celular: as 6 abas numa linha só e a barra de salvar sem sobrar botão */
+@media (max-width: 480px) {
+  .painel-topbar__nav { justify-content: space-between; }
+  .painel-topbar__aba { padding: 0.8rem 0.1rem; font-size: 1.22rem; }
+  :root body.painel .painel-acoes--fixa .btn { min-height: 44px; padding: 0 1.2rem; font-size: 1.35rem; }
+  .painel-acoes--fixa { gap: var(--space-xs); }
+}
+
+/* janela mais quadrada (iPad deitado, 1024x768): puxa a logo pra direita */
+@media (min-width: 900px) and (orientation: landscape) and (max-aspect-ratio: 31/20) {
+  .painel-login { background-position: 40% 50%; }
+}
+/* celular baixo: cartão mais compacto pra caber sem rolar */
+@media (orientation: portrait) and (max-height: 700px) {
+  .painel-login .painel-card { padding: 1.6rem 2rem; }
+  .painel-login__sub { margin-bottom: var(--space-md); }
+  .painel-login .campo { margin-bottom: var(--space-xs); }
+  .painel-login__link { margin-top: var(--space-xs); }
+}
+/* barra apertada: sai a palavra "Painel" antes de a conta encostar na borda */
+@media (min-width: 720px) and (max-width: 1099px) {
+  .painel-topbar { gap: var(--space-sm); }
+  .painel-topbar__nome { display: none; }
+}
+@media (max-width: 374px) {
+  .painel-topbar__nav { margin-inline: -0.8rem; padding-inline: 0.8rem; }
+  .painel-topbar__aba { font-size: 1.14rem; padding-inline: 0; }
+}
+/* celular: Publicar, Salvar e Cancelar numa linha só (rótulo longo quebra dentro do botão) */
+@media (max-width: 480px) {
+  .painel-acoes--fixa { flex-wrap: nowrap; }
+  :root body.painel .painel-acoes--fixa .btn { flex: 1 1 0; min-width: 0; padding: 0 0.6rem; white-space: normal; text-align: center; line-height: 1.2; }
+  :root body.painel .painel-acoes--fixa #btnCancelar { flex: 0 0 auto; padding: 0 1rem; }
+  .painel-acoes--fixa .btn > i { display: none; }
+}
+/* texto no meio do botão também nos de contorno */
+:root body.painel .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem; }
+
+/* barra fixa dentro do cartão (Formações e Pessoas) */
+.painel-card .painel-acoes--fixa { margin: var(--space-lg) 0 0; padding: var(--space-sm) 0; background: rgba(255, 255, 255, 0.95); }
+
+/* erro junto do campo */
+.campo__erro { margin: var(--space-2xs) 0 0; font-size: 1.3rem; font-weight: var(--weight-semibold); color: var(--color-danger); }
+.campo [aria-invalid="true"][aria-invalid] { /* vence o azul do foco */ border-color: var(--color-danger); box-shadow: 0 0 0 3px rgba(166, 67, 46, 0.18); }
