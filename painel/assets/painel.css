@@ -1283,3 +1283,29 @@ body.painel {
   .painel-login { padding-left: 3.2rem; }
   .painel-login .painel-card { width: 38rem; min-width: 0; }
 }
+
+/* login compacto (01/12): menos altura em qualquer tela */
+.painel-login .painel-card { width: min(40rem, 100%); padding: 2.6rem 2.8rem 1.6rem; border-radius: 2.2rem; }
+.painel-login h1 { flex-direction: row; align-items: center; gap: 1.1rem; margin-bottom: 0.4rem; font-size: 2.3rem; }
+.painel-login h1::before { flex: none; height: 2rem; }
+.painel-login__sub { margin-bottom: 1.8rem; font-size: 1.3rem; }
+.painel-login__aviso { margin-bottom: 1.2rem; font-size: 1.3rem; }
+.painel-login .painel-msg { padding: 0.8rem 1.2rem; margin-bottom: 1rem; }
+.painel-login .campo { margin-bottom: 1rem; }
+.painel-login .campo > label { margin-bottom: 0.3rem; font-size: 1.3rem; }
+.painel-login .campo input[type="email"], .painel-login .campo input[type="password"] { height: 4.4rem; padding-block: 0; font-size: 1.6rem; } /* 16px: o iPhone não dá zoom */
+:root body.painel .painel-login .btn { min-height: 46px; margin-top: 0.6rem; font-size: 1.5rem; }
+.painel-login__link { margin-top: 0.8rem; padding: 0.4rem 0; font-size: 1.3rem; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .painel-login .painel-card { width: 38rem; min-width: 0; }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  .painel-login .painel-card { padding: 1.4rem 2rem 0.6rem; }
+  .painel-login h1 { font-size: 2.1rem; }
+  .painel-login__sub { margin-bottom: 0.8rem; }
+  .painel-login .campo { margin-bottom: 0.6rem; }
+  .painel-login .campo > label { margin-bottom: 0.1rem; }
+  .painel-login .campo input[type="email"], .painel-login .campo input[type="password"] { height: 4rem; }
+  :root body.painel .painel-login .btn { min-height: 42px; margin-top: 0.2rem; }
+  .painel-login__link { margin-top: 0.2rem; }
+}
