@@ -232,3 +232,10 @@ html.mo .pessoa-cartao--foto-inteira.is-in .pessoa-cartao__foto img { translate:
   :root #fundadores .pessoa-cartao .accordion { border: 0; border-top: 1px solid rgba(var(--navy-rgb), 0.1); }
   :root #fundadores .pessoa-cartao.is-aberto .pessoa-cartao__mais i { transform: rotate(180deg); }
 }
+
+/* 01/12/2026 (João): no celular, Fernanda e Decildo (foto da cintura pra cima) um pouco maiores */
+@media (max-width: 767px) {
+  :root .founders--cartoes .pessoa-cartao--busto .pessoa-cartao__foto img:is([src*="fernanda-mariela-lopes"], [src*="decildo-lopes"]) {
+    height: 135% !important; max-width: none !important; top: -14% !important; bottom: auto !important;
+  }
+}
