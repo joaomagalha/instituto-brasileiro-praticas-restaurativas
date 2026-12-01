@@ -785,29 +785,24 @@ main { counter-reset: secao; }
    encolhia pra 23px no computador; o ponto desenhado continua do mesmo tamanho) */
 :root .palco__dot { min-width: 26px; min-height: 26px; flex: none; }
 
-/* 27/11/2026: a foto do topo da Home é ao anoitecer e já é escura; o véu fica
-   só atrás do texto, pra aparecer o caminho iluminado e a árvore (pedido do João).
-   A segunda mancha segura a leitura do selo e do título sobre o céu. */
+/* 01/12/2026: o topo da Home é a parede clara com a logo (aprovada pelo Rauny; a
+   fachada sugeria sede própria). Sem véu e sem sombra: texto azul sobre a parede.
+   O menu no topo do computador fica azul e o aviso de cookies também, pra ler. */
+:root #hero:has(img[src*="home-hero"]) :is(.hero__overlay, .hero__bg-grid) { display: none; }
+:root #hero:has(img[src*="home-hero"]) :is(.hero__eyebrow, .hero__eyebrow span, .hero__title, .hero__linha, .hero__destaque, .hero__subtitle) { color: #003E8E !important; text-shadow: none !important; }
+:root #hero:has(img[src*="home-hero"]) .hero__accent { color: #0958AC !important; text-shadow: none !important; }
+:root #hero:has(img[src*="home-hero"]) .hero__cta { background: #003E8E !important; color: #fff !important; }
+:root #hero:has(img[src*="home-hero"]) .hero__cta i { color: #fff !important; }
+:root #hero:has(img[src*="home-hero"]) .hero__vidro { background: rgba(255, 255, 255, 0.7) !important; color: #003E8E !important; border: 1px solid #003E8E !important; box-shadow: none !important; }
+:root #hero:has(img[src*="home-hero"]) .hero__vidro i { color: #003E8E !important; }
 @media (min-width: 900px) {
-  :root .hero:has(img[src*="home-hero"]) .hero__overlay {
-    background:
-      radial-gradient(46% 38% at 12% 50%, rgba(16, 18, 22, 0.62) 0%, rgba(16, 18, 22, 0.46) 45%, rgba(16, 18, 22, 0.18) 75%, rgba(16, 18, 22, 0) 100%),
-      radial-gradient(88% 84% at 0% 100%, rgba(16, 18, 22, 0.80) 0%, rgba(16, 18, 22, 0.74) 22%, rgba(16, 18, 22, 0.64) 42%, rgba(16, 18, 22, 0.52) 56%, rgba(16, 18, 22, 0.38) 68%, rgba(16, 18, 22, 0.24) 79%, rgba(16, 18, 22, 0.11) 89%, rgba(16, 18, 22, 0) 100%);
-  }
-  :root .hero:has(img[src*="home-hero"]) :is(.hero__eyebrow, .hero__title, .hero__subtitle) { text-shadow: 0 1px 14px rgba(16, 18, 22, 0.55); }
+  :root #hero .hero__foto img[src*="home-hero"] { object-position: 35% 50%; }
 }
-
-/* 27/11/2026: no celular em pé a Home usa uma foto vertical própria (escolha do
-   João); encostada à direita, o letreiro fica inteiro. */
-@media (max-width: 899px) and (orientation: portrait) {
-  :root .hero .hero__foto img[src*="home-hero"] { object-position: 100% 50%; }
+@media (min-width: 1180px) {
+  :root body:has(#hero img[src*="home-hero"]) .navbar:not(.scrolled) .navbar__container::before { background: rgba(0, 62, 142, 0.92); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-
-/* 27/11/2026: sombra mais leve no celular em pé, pra aparecer os bancos e o
-   caminho iluminado (pedido do João). */
+:root body:has(#hero img[src*="home-hero"]):has(.navbar:not(.scrolled)) .aviso-cookies { background: rgba(0, 62, 142, 0.95); }
+/* celular e tablet em pé: foto vertical própria, com a logo no alto */
 @media (max-width: 899px) and (orientation: portrait) {
-  :root #hero:has(img[src*="home-hero"]) .hero__overlay {
-    background: linear-gradient(rgba(16, 18, 22, 0) 24%, rgba(16, 18, 22, 0.30) 36%, rgba(16, 18, 22, 0.56) 45%, rgba(16, 18, 22, 0.58) 52%, rgba(16, 18, 22, 0.62) 62%, rgba(16, 18, 22, 0.66) 74%, rgba(16, 18, 22, 0.74) 86%, rgba(16, 18, 22, 0.82) 100%);
-  }
-  :root #hero:has(img[src*="home-hero"]) :is(.hero__eyebrow, .hero__title, .hero__subtitle) { text-shadow: 0 1px 12px rgba(16, 18, 22, 0.75); }
+  :root #hero .hero__foto img[src*="home-hero"] { object-position: 50% 22%; }
 }

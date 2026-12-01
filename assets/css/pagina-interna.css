@@ -2485,3 +2485,22 @@
 @media (max-width: 899px) and (orientation: landscape) {
   :root .hero-interna .hero-interna__bg img[src*="praticas-restaurativas-hero"] { object-position: 88% 0%; }
 }
+
+/* 01/12/2026: Privacidade usa a parede clara da Home (ver motion.css) */
+:root .hero-interna:has(img[src*="home-hero"]) .hero-interna__overlay { display: none; }
+:root .hero-interna:has(img[src*="home-hero"]) :is(.citacao-selo, .citacao-selo span, .hero-interna__titulo, .hero-interna__sub) { color: #003E8E !important; text-shadow: none !important; }
+:root .hero-interna:has(img[src*="home-hero"]) .hero-interna__destaque { color: #0958AC !important; text-shadow: none !important; }
+@media (min-width: 900px) {
+  :root .hero-interna .hero-interna__bg img[src*="home-hero"] { object-position: 35% 50%; }
+}
+@media (min-width: 1180px) {
+  :root body:has(.hero-interna img[src*="home-hero"]) .navbar:not(.scrolled) .navbar__container::before { background: rgba(0, 62, 142, 0.92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+:root body:has(.hero-interna img[src*="home-hero"]):has(.navbar:not(.scrolled)) .aviso-cookies { background: rgba(0, 62, 142, 0.95); }
+@media (max-width: 899px) and (orientation: portrait) {
+  :root .hero-interna .hero-interna__bg img[src*="home-hero"] { object-position: 50% 22%; }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  /* o parágrafo caía sobre a planta do canto */
+  :root .hero-interna:has(img[src*="home-hero"]) .hero-interna__conteudo { padding-bottom: 11rem; }
+}
