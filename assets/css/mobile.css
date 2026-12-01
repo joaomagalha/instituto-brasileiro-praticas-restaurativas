@@ -447,7 +447,7 @@
   :root #pratica-viva .pv-palco__midia { position: relative; order: 1; display: block; width: 100%; margin: 0; padding: 0; }
   :root #pratica-viva :is(.pv-palco__orbita, .pv-palco__etiqueta) { display: none; }
   :root #pratica-viva .pv-palco__arco { width: 100%; height: auto; max-width: none; aspect-ratio: 1; margin: 0; border-radius: 1.6rem; overflow: hidden; }
-  :root #pratica-viva .pv-palco__video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  :root #pratica-viva .pv-palco__video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; } /* 30/11: o vídeo é em pé; ancorado no topo pra não cortar cabeça (Fernanda) */
 
   :root #pratica-viva .pv-ctx2-lista { position: relative; order: 2; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 0 0.8rem; margin: 1.2rem 0 0; padding: 0; }
   :root #pratica-viva .pv-ctx2 { display: contents; }
@@ -524,7 +524,7 @@
   :root #pratica-viva .pv-ctx2.is-ativo .pv-ctx2__titulo { color: #003E8E; font-weight: 600; }
   :root #pratica-viva .pv-ctx2__frase { min-height: calc(4.35em + 2rem); padding-top: 2rem; font-size: 1.7rem; line-height: 1.45; color: #003E8E; text-wrap: pretty; }
 }
-@media (max-width: 767px) { :root #pratica-viva .pv-ctx2-lista { grid-template-columns: 1fr 1.7fr 1fr; } :root #pratica-viva .pv-palco__arco { aspect-ratio: 6 / 5; } }
+@media (max-width: 767px) { :root #pratica-viva .pv-ctx2-lista { grid-template-columns: 1fr 1.7fr 1fr; } :root #pratica-viva .pv-palco__arco { aspect-ratio: 4 / 5; } }
 /* etapa 02: a conversa fica nas laterais da foto; enquadra no homem falando e quem escuta */
 @media (max-width: 767px) { :root #solucoes-preview .atua-andar:nth-of-type(2) .atua-ui__ver img { object-position: 18% 50%; } }
 
@@ -535,7 +535,7 @@
   :root #pratica-viva .fcard__selo { margin-bottom: 1.2rem; padding-inline: 0.4rem; }
   :root #pratica-viva .pv-palco__titulo { margin-bottom: 1.6rem; padding-inline: 0.4rem; }
   :root #pratica-viva .pv-palco__midia { width: 100%; margin-inline: 0; }
-  :root #pratica-viva .pv-palco__arco { aspect-ratio: 6 / 5; border-radius: 1.6rem; }
+  :root #pratica-viva .pv-palco__arco { aspect-ratio: 4 / 5; border-radius: 1.6rem; }
   :root #pratica-viva .pv-ctx2-lista { z-index: 2; grid-template-columns: 1fr 1.6fr 1fr; grid-template-rows: 52px auto; align-content: start; margin: -60px 0 0; }
   :root #pratica-viva .pv-ctx2-lista::before {
     content: ""; grid-area: 1 / 1 / 2 / -1; margin: 0 8px; border-radius: 12px;
