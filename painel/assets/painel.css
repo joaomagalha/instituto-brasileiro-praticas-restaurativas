@@ -1632,3 +1632,86 @@ body.painel:has(> .painel-topbar)::before {
 @media (max-width: 719px) {
   .painel-lista > .painel-item:has(.painel-item__foto--retrato) { grid-template-columns: 5.6rem minmax(0, 1fr); }
 }
+
+/* =====================================================================
+   NAV DO CELULAR REFEITA (01/12/2026), abaixo de 960 px
+   Barra fina de vidro no alto (logo, atalho do site, conta) e as seis
+   abas numa barra flutuante de vidro embaixo, ao alcance do polegar:
+   só ícones, e a aba atual se abre com o nome. Dentro do formulário a
+   barra de baixo some, pra dar lugar ao Publicar/Salvar.
+   ===================================================================== */
+@media (max-width: 959px) {
+  body.painel:has(> .painel-topbar) { padding-bottom: calc(9.2rem + env(safe-area-inset-bottom)); }
+  body.painel:has(#telaForm:not([hidden])) { padding-bottom: 0; }
+
+  /* barra do alto: o vidro vai pro ::before (backdrop-filter no próprio
+     elemento prenderia a barra de baixo dentro dele) */
+  .painel-topbar {
+    position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+    gap: 1rem; min-height: 5.6rem; padding: 0.8rem clamp(1.6rem, 4vw, 2.4rem);
+    background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0;
+    view-transition-name: none; isolation: isolate;
+  }
+  .painel-topbar::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 2rem 2rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.58));
+    -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.7), 0 1px 0 rgba(var(--navy-rgb), 0.06), 0 14px 34px -22px rgba(0, 33, 82, 0.35);
+  }
+  .painel-topbar__marca { flex-direction: row; gap: 1rem; padding: 0; }
+  .painel-topbar__logo { height: 3.2rem; }
+  .painel-topbar__nome { display: inline; padding: 0; border: 0; font-size: 1.15rem; letter-spacing: 0.16em; color: var(--color-mist); }
+  .painel-topbar__dir { margin: 0; flex-direction: row; align-items: center; gap: 0.8rem; padding: 0; border: 0; }
+  .painel-topbar__site { width: 4rem; height: 4rem; padding: 0; justify-content: center; border-radius: 12px; }
+  .painel-topbar__site span { display: none; }
+  .painel-topbar__site i { font-size: 1.4rem; opacity: 0.9; }
+  .painel-conta__botao { width: auto; padding: 0.3rem; border-radius: 999px; }
+  .painel-conta__nome, .painel-conta__seta { display: none; }
+  .painel-conta__menu { top: calc(100% + 0.8rem); bottom: auto; left: auto; right: 0; width: 24rem; }
+
+  /* barra de baixo */
+  .painel-topbar .painel-topbar__nav {
+    position: fixed; left: clamp(1.2rem, 4vw, 2rem); right: clamp(1.2rem, 4vw, 2rem); bottom: calc(1.2rem + env(safe-area-inset-bottom));
+    z-index: 30; order: 0; flex-basis: auto; margin: 0; padding: 0.6rem; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+    gap: 0.2rem; overflow: visible; border-radius: 2.2rem; align-self: auto;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
+    -webkit-backdrop-filter: blur(30px) saturate(1.5) brightness(1.06); backdrop-filter: blur(30px) saturate(1.5) brightness(1.06);
+    box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(0, 33, 82, 0.06), 0 20px 44px -18px rgba(0, 33, 82, 0.42);
+    view-transition-name: painel-nav;
+  }
+  .painel-topbar .painel-topbar__aba {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; height: 4.4rem; min-width: 4.4rem; padding: 0 1.1rem;
+    border: 0; border-radius: 1.6rem; font-size: 0; line-height: 0; color: var(--color-navy-mid); white-space: nowrap; letter-spacing: 0;
+    transition: background 0.3s ease, color 0.3s ease, padding 0.3s ease;
+  }
+  .painel-topbar .painel-topbar__aba .painel-topbar__ico { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; background: none; box-shadow: none; border-radius: 0; color: inherit; }
+  .painel-topbar__ico svg { width: 2.1rem; height: 2.1rem; }
+  .painel-topbar .painel-topbar__aba.is-ativa {
+    font-size: 1.35rem; line-height: 1; font-weight: 600; color: #fff; padding: 0 1.6rem 0 1.3rem;
+    background: linear-gradient(180deg, #0050B3 0%, #003E8E 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 16px -10px rgba(var(--navy-rgb), 0.7);
+  }
+  .painel-topbar .painel-topbar__aba.is-ativa .painel-topbar__ico { background: none; box-shadow: none; color: #fff; }
+  .painel-topbar .painel-topbar__aba:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+  /* dentro do formulário a barra de baixo dá lugar ao Publicar */
+  body:has(#telaForm:not([hidden])) .painel-topbar__nav { display: none; }
+
+  .painel-sumario { top: 5.6rem; }
+  [data-sumario] { scroll-margin-top: 10rem; }
+}
+@media (max-width: 959px) and (prefers-reduced-motion: reduce) {
+  .painel-topbar .painel-topbar__aba { transition: none; }
+}
+
+/* as abas inativas encolhem pra a barra nunca estourar (a ativa mostra o nome) */
+@media (max-width: 959px) {
+  .painel-topbar .painel-topbar__nav { gap: 0.1rem; }
+  .painel-topbar .painel-topbar__aba:not(.is-ativa) { flex: 1 1 0; min-width: 3.4rem; padding: 0; }
+  .painel-topbar .painel-topbar__aba.is-ativa { flex: none; padding: 0 1.3rem 0 1.1rem; font-size: 1.3rem; }
+  .painel-topbar__ico svg { width: 2rem; height: 2rem; }
+}
+@media (max-width: 340px) {
+  .painel-topbar .painel-topbar__aba.is-ativa { gap: 0.5rem; padding: 0 0.9rem 0 0.7rem; font-size: 1.15rem; }
+  .painel-topbar .painel-topbar__aba:not(.is-ativa) { min-width: 3rem; }
+  .painel-topbar__ico svg { width: 1.8rem; height: 1.8rem; }
+}
