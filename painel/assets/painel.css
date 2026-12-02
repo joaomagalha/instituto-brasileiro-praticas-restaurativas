@@ -1514,3 +1514,8 @@ body.painel:has(> .painel-topbar)::before {
 
 /* avatar da conta (01/12): foto de rosto com aro fino */
 .painel-conta__avatar { width: 3.4rem; height: 3.4rem; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(var(--navy-rgb), 0.14); }
+
+/* enviando a foto nova: o avatar pulsa de leve */
+.painel-conta__avatar.is-enviando { animation: painel-pulsa 1s ease-in-out infinite; }
+@keyframes painel-pulsa { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .painel-conta__avatar.is-enviando { animation: none; opacity: 0.6; } }

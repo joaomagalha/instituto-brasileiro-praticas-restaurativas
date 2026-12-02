@@ -133,6 +133,9 @@ window.IBPR.painel = (function () {
     if (/NADA_GRAVADO/.test(m))
       return 'Não foi salvo: sua sessão caiu (por exemplo, se você saiu do painel em outro aparelho). ' +
              'Seu texto continua aqui. Abra o painel em outra aba, entre de novo e volte aqui pra salvar.';
+    if (/FOTO_INVALIDA/.test(m)) return 'Não deu pra usar essa foto. Tente de novo com outra imagem.';
+    if (/NAO_AUTORIZADO/.test(m)) return 'Sua conta não pode trocar a foto. Avise o João.';
+    if (/trocar_minha_foto/.test(m)) return 'A troca de foto ainda não foi ligada no banco. Avise o João: falta rodar o SQL 23.';
     if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
     if (/Email not confirmed/i.test(m))       return 'Este e-mail ainda não foi confirmado. Avise o João.';
     if (/duplicate key|already exists/i.test(m)) return 'Já existe um item com esse título. Mude o título um pouco.';
@@ -355,6 +358,84 @@ window.IBPR.painel = (function () {
       .catch(function (e) { console.warn('[IBPR] storage:', e && e.message); });
   }
 
+  /* Trocar a própria foto (01/12/2026). Item no menu da conta: escolhe a
+     imagem, o navegador recorta um quadrado (puxado pro alto, onde fica o
+     rosto em retrato) e reduz pra 400 px, envia pro bucket `pessoas` em
+     avatares/<id>-<hora>.jpg e a função `trocar_minha_foto` (SQL 23) grava
+     na própria linha. A conta logada não escreve direto em `editores`. */
+  var fotoAtual = null;
+
+  function quadradoDoRosto(arquivo, lado) {
+    return new Promise(function (resolve, reject) {
+      var endereco = URL.createObjectURL(arquivo);
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(w, h);
+        var x = (w - s) / 2, y = h > w ? Math.min((h - s), h * 0.08) : 0;
+        var c = document.createElement('canvas'); c.width = lado; c.height = lado;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, lado, lado);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, x, y, s, s, 0, 0, lado, lado);
+        URL.revokeObjectURL(endereco);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('Não deu pra ler a foto.')); }, 'image/jpeg', 0.86);
+      };
+      img.onerror = function () { URL.revokeObjectURL(endereco); reject(new Error('Esse arquivo não parece uma foto. Use JPG, PNG ou WebP.')); };
+      img.src = endereco;
+    });
+  }
+
+  function ligarTrocaDeFoto(u) {
+    var menu = $('menuConta');
+    if (!menu || !u || !u.id || $('btnTrocarFoto')) return;
+    var item = document.createElement('a');
+    item.href = '#'; item.id = 'btnTrocarFoto'; item.setAttribute('role', 'menuitem');
+    item.innerHTML = '<i aria-hidden="true" class="fa-regular fa-image"></i> Trocar minha foto';
+    var entrada = document.createElement('input');
+    entrada.type = 'file'; entrada.accept = 'image/jpeg,image/png,image/webp'; entrada.hidden = true;
+    var depoisDoEmail = $('contaEmail');
+    menu.insertBefore(item, depoisDoEmail ? depoisDoEmail.nextSibling : menu.firstChild);
+    menu.appendChild(entrada);
+
+    item.addEventListener('click', function (e) { e.preventDefault(); entrada.click(); });
+    entrada.addEventListener('change', function () {
+      var arquivo = entrada.files && entrada.files[0];
+      entrada.value = '';
+      if (!arquivo) return;
+      if (!/^image\/(jpeg|png|webp)$/i.test(arquivo.type)) { aviso('Esse tipo de arquivo não é aceito. Use JPG, PNG ou WebP.'); return; }
+      if (arquivo.size > 15 * 1024 * 1024) { aviso('A foto é grande demais. Use uma de até 15 MB.'); return; }
+      var elIni = $('contaIniciais');
+      if (elIni) elIni.classList.add('is-enviando');
+      var anterior = fotoAtual;
+      var caminho = 'avatares/' + u.id + '-' + Date.now() + '.jpg';
+      quadradoDoRosto(arquivo, 400)
+        .then(function (blob) {
+          return db.storage.from('pessoas').upload(caminho, blob, { cacheControl: '31536000', upsert: false, contentType: 'image/jpeg' });
+        })
+        .then(function (r) {
+          if (r.error) throw r.error;
+          var url = db.storage.from('pessoas').getPublicUrl(caminho).data.publicUrl;
+          return db.rpc('trocar_minha_foto', { p_url: url }).then(function (g) {
+            if (g.error) { apagarDoStorage('pessoas', [url]); throw g.error; }
+            return url;
+          });
+        })
+        .then(function (url) {
+          var img = elIni && elIni.querySelector('img');
+          if (img) { img.src = url; } else if (elIni) {
+            img = document.createElement('img'); img.alt = ''; img.src = url;
+            img.onerror = function () { img.remove(); };
+            elIni.appendChild(img);
+          }
+          fotoAtual = url;
+          if (anterior && anterior.indexOf('/pessoas/avatares/' + u.id + '-') >= 0) apagarDoStorage('pessoas', [anterior]);
+          aviso('Foto trocada. Ela aparece assim em todas as telas do painel.', 'ok');
+        })
+        .catch(function (erro) { aviso(traduzirErro(erro)); })
+        .then(function () { if (elIni) elIni.classList.remove('is-enviando'); });
+    });
+  }
+
   /* Preenche a barra de topo com quem está logado.
      Nome vem de user_metadata.nome (definido no convite ou no perfil);
      sem ele, usa a parte do e-mail antes do @, com inicial maiúscula.
@@ -374,6 +455,7 @@ window.IBPR.painel = (function () {
       : nome.slice(0, 2);
 
     aplicar(nome, partes, iniciais, email);
+    ligarTrocaDeFoto(u);
 
     /* O nome de verdade mora em public.editores (é o que o João preenche
        no passo 6 do SETUP). A política deixa cada um ler a própria linha.
@@ -397,6 +479,7 @@ window.IBPR.painel = (function () {
        se a imagem falhar (link quebrado, sem internet), elas reaparecem. */
     function mostrarFoto(url, nomeCompleto) {
       var elIni = $('contaIniciais');
+      fotoAtual = url;
       if (!elIni || elIni.querySelector('img')) return;
       var img = document.createElement('img');
       img.alt = '';
