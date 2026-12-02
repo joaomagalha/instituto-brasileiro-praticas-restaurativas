@@ -1433,3 +1433,59 @@ body.painel:has(> .painel-topbar)::before {
 @media (max-width: 959px) {
   .painel-topbar { border-radius: 0 0 2rem 2rem; }
 }
+
+/* =====================================================================
+   TROCA DE PÁGINA, VERSÃO REFINADA (01/12/2026)
+   Camadas, de fora pra dentro: nav e fundo parados; a página antiga some
+   rápido e a nova aparece logo; dentro dela o conteúdo entra em sequência
+   curta (título, ajuda, cartões), cada bloco subindo poucos pixels. Só
+   opacidade e deslocamento, que o navegador anima sem custo.
+   ===================================================================== */
+:root { --painel-curva: cubic-bezier(0.22, 1, 0.36, 1); }
+
+::view-transition-old(root) { animation: painel-some 130ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: painel-aparece 200ms ease-out both; }
+::view-transition-old(painel-nav), ::view-transition-new(painel-nav) { animation-duration: 220ms; animation-timing-function: ease; }
+@keyframes painel-some { to { opacity: 0; } }
+@keyframes painel-aparece { from { opacity: 0; } }
+@keyframes painel-revela { from { opacity: 0; transform: translateY(12px); } }
+
+.painel-shell { animation: none; }
+#telaForm:not([hidden]) { animation: none; }
+.painel-shell :is(.painel-cabeca, .painel-guia, .painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-com-sumario > .painel-sumario) {
+  animation: painel-revela 560ms var(--painel-curva) both;
+}
+.painel-shell .painel-cabeca { animation-delay: 0ms; }
+.painel-shell .painel-guia { animation-delay: 70ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-sumario) { animation-delay: 140ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-card):nth-child(2) { animation-delay: 200ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-card):nth-child(3) { animation-delay: 260ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-card):nth-child(n+4) { animation-delay: 320ms; }
+/* cartão dentro de cartão não anima junto */
+.painel-shell .painel-card .painel-card { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root),
+  ::view-transition-old(painel-nav), ::view-transition-new(painel-nav) { animation: none; }
+  .painel-shell :is(.painel-cabeca, .painel-guia, .painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-sumario) { animation: none; }
+}
+
+/* =====================================================================
+   DEGRADÊ REFINADO (01/12/2026)
+   Mesmas cores da logo, queda mais longa e suave (vários pontos de parada,
+   sem borda visível no brilho), azul maior e mais profundo, dourado mais
+   discreto no canto, e um véu azul-marinho bem leve ao longo da borda
+   esquerda pra dar profundidade ao vidro da nav.
+   ===================================================================== */
+body.painel:has(> .painel-topbar)::before {
+  background:
+    url("../../assets/images/grao-claro.webp"),
+    radial-gradient(64vw 88vh at -10% 6%,
+      rgba(97, 117, 214, 0.30) 0%, rgba(97, 117, 214, 0.23) 12%, rgba(97, 117, 214, 0.15) 26%,
+      rgba(97, 117, 214, 0.08) 42%, rgba(97, 117, 214, 0.035) 58%, rgba(97, 117, 214, 0.01) 74%, transparent 90%),
+    radial-gradient(52vw 58vh at -8% 112%,
+      rgba(237, 186, 44, 0.32) 0%, rgba(237, 186, 44, 0.22) 16%, rgba(237, 186, 44, 0.12) 34%,
+      rgba(237, 186, 44, 0.045) 54%, rgba(237, 186, 44, 0.01) 68%, transparent 82%),
+    linear-gradient(90deg, rgba(0, 62, 142, 0.06) 0%, rgba(0, 62, 142, 0.02) 22%, transparent 46%),
+    var(--papel-claro, #F9F9FA);
+}
