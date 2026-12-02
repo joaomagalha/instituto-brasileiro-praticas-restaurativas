@@ -1882,3 +1882,7 @@ body.painel:has(> .painel-topbar)::before {
   }
   .painel-topbar__ico svg { width: 2.2rem; height: 2.2rem; }
 }
+
+/* aviso de sem conexão com o botão de tentar de novo (02/12) */
+.painel-msg:has(.painel-msg__tentar) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; }
+:root body.painel .painel-msg__tentar { flex: none; min-height: 36px; background: #fff; }

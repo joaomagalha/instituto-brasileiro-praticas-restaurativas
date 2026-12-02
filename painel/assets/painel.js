@@ -113,6 +113,18 @@ window.IBPR.painel = (function () {
     if (!el) return;
     el.className = 'painel-msg painel-msg--' + (tipo || 'erro');
     el.textContent = texto;
+    /* Sem conexão (02/12/2026): botão pra tentar de novo, em vez de mandar
+       recarregar a página na mão. Só fora do formulário: recarregar ali
+       apagaria o que a pessoa escreveu (lá ela tenta salvar de novo). */
+    var form = $('telaForm');
+    if (/Sem conexão/.test(texto) && !(form && !form.hidden)) {
+      var tentar = document.createElement('button');
+      tentar.type = 'button';
+      tentar.className = 'btn btn--outline btn--sm painel-msg__tentar';
+      tentar.innerHTML = '<i aria-hidden="true" class="fa-solid fa-rotate-right"></i> Tentar de novo';
+      tentar.addEventListener('click', function () { location.reload(); });
+      el.appendChild(tentar);
+    }
     el.hidden = false;
     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
