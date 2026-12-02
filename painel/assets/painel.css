@@ -1866,3 +1866,19 @@ body.painel:has(> .painel-topbar)::before {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 16px -10px rgba(var(--navy-rgb), 0.7);
   }
 }
+
+/* =====================================================================
+   BARRA DE BAIXO SÓ COM ÍCONES (02/12/2026)
+   Sem o nome na aba ativa: seis lugares iguais, e a pílula azul marca onde
+   a pessoa está. O nome continua no código (leitor de tela e foco).
+   ===================================================================== */
+@media (max-width: 959px) {
+  .painel-topbar .painel-topbar__nav { padding: 0.6rem; gap: 0.2rem; justify-content: space-between; }
+  .painel-topbar .painel-topbar__aba,
+  .painel-topbar .painel-topbar__aba:not(.is-ativa),
+  .painel-topbar .painel-topbar__aba.is-ativa {
+    flex: 1 1 0; min-width: 0; max-width: 6rem; height: 4.6rem; padding: 0; gap: 0;
+    font-size: 0; line-height: 0; border-radius: 1.6rem;
+  }
+  .painel-topbar__ico svg { width: 2.2rem; height: 2.2rem; }
+}
