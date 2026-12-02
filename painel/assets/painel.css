@@ -1364,3 +1364,72 @@ body.painel {
   body.painel:has(> .painel-topbar) { padding-left: 22.4rem; }
   .painel-topbar { width: 20.2rem; }
 }
+
+/* =====================================================================
+   FUNDO E TROCA DE PÁGINA (01/12/2026)
+   O fundo é o mesmo das seções claras do site: papel com grão, uma mancha
+   azul no canto de cima à direita e uma dourada embaixo (selo.css, motion.css).
+   Fica fixo atrás do conteúdo, então a rolagem não repinta nada.
+   ===================================================================== */
+body.painel:has(> .painel-topbar) { background: var(--papel-claro, #F9F9FA); }
+body.painel:has(> .painel-topbar)::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url("../../assets/images/grao-claro.webp"),
+    radial-gradient(48vw 40vh at calc(100% - 2vw) 0%, rgba(var(--teal-rgb), 0.15), rgba(127, 157, 196, 0.07) 45%, transparent 76%),
+    radial-gradient(46vw 32vh at 28% 100%, rgba(237, 186, 44, 0.16), rgba(237, 186, 44, 0.06) 45%, transparent 76%),
+    var(--papel-claro, #F9F9FA);
+  view-transition-name: painel-fundo;
+}
+
+/* a troca de página só mexe no conteúdo: nav e fundo ficam parados */
+@view-transition { navigation: auto; }
+.painel-topbar { view-transition-name: painel-nav; }
+::view-transition-group(painel-nav), ::view-transition-group(painel-fundo) { animation-duration: 0s; }
+::view-transition-old(root) { animation: painel-sai 160ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: painel-entra 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+@keyframes painel-sai { to { opacity: 0; } }
+@keyframes painel-entra { from { opacity: 0; transform: translateY(8px); } }
+
+/* sem a API (Firefox e Safari antigos): só a entrada do conteúdo */
+@supports not (view-transition-name: x) {
+  .painel-shell { animation: painel-entra 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+/* abrir o formulário dentro da mesma página também entra suave */
+#telaForm:not([hidden]) { animation: painel-entra 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .painel-shell, #telaForm:not([hidden]) { animation: none; }
+}
+
+/* =====================================================================
+   DEGRADÊ NO CANTO ESQUERDO + NAV DE VIDRO (01/12/2026)
+   A luz sai da borda esquerda da página (azul em cima, dourado embaixo, as
+   cores da logo) e a nav, de vidro fosco como o menu do site, deixa ela
+   passar. No celular a barra do topo usa o mesmo vidro.
+   ===================================================================== */
+body.painel:has(> .painel-topbar)::before {
+  background:
+    url("../../assets/images/grao-claro.webp"),
+    radial-gradient(46vw 62vh at 0% 14%, rgba(97, 117, 214, 0.30), rgba(127, 157, 196, 0.11) 48%, transparent 78%),
+    radial-gradient(42vw 46vh at 0% 100%, rgba(237, 186, 44, 0.30), rgba(237, 186, 44, 0.09) 48%, transparent 78%),
+    var(--papel-claro, #F9F9FA);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .painel-topbar {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4));
+    -webkit-backdrop-filter: blur(34px) saturate(1.5) brightness(1.08);
+    backdrop-filter: blur(34px) saturate(1.5) brightness(1.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(0, 33, 82, 0.05), 0 24px 60px -30px rgba(0, 33, 82, 0.34);
+  }
+  /* o item ativo fica um pouco mais firme sobre o vidro */
+  .painel-topbar__aba.is-ativa { background: rgba(255, 255, 255, 0.72); box-shadow: 0 1px 2px rgba(0, 33, 82, 0.06), inset 0 0 0 1px rgba(var(--navy-rgb), 0.07); }
+  .painel-topbar__aba:hover { background: rgba(255, 255, 255, 0.45); }
+  .painel-conta__menu { background: #fff; } /* opaco: o texto da página não pode aparecer por trás */
+}
+@media (max-width: 959px) {
+  .painel-topbar { border-radius: 0 0 2rem 2rem; }
+}
