@@ -1380,13 +1380,12 @@ body.painel:has(> .painel-topbar)::before {
     radial-gradient(48vw 40vh at calc(100% - 2vw) 0%, rgba(var(--teal-rgb), 0.15), rgba(127, 157, 196, 0.07) 45%, transparent 76%),
     radial-gradient(46vw 32vh at 28% 100%, rgba(237, 186, 44, 0.16), rgba(237, 186, 44, 0.06) 45%, transparent 76%),
     var(--papel-claro, #F9F9FA);
-  view-transition-name: painel-fundo;
 }
 
 /* a troca de página só mexe no conteúdo: nav e fundo ficam parados */
 @view-transition { navigation: auto; }
 .painel-topbar { view-transition-name: painel-nav; }
-::view-transition-group(painel-nav), ::view-transition-group(painel-fundo) { animation-duration: 0s; }
+::view-transition-group(painel-nav) { animation-duration: 0s; }
 ::view-transition-old(root) { animation: painel-sai 160ms cubic-bezier(0.4, 0, 1, 1) both; }
 ::view-transition-new(root) { animation: painel-entra 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
 @keyframes painel-sai { to { opacity: 0; } }
@@ -1714,4 +1713,156 @@ body.painel:has(> .painel-topbar)::before {
   .painel-topbar .painel-topbar__aba.is-ativa { gap: 0.5rem; padding: 0 0.9rem 0 0.7rem; font-size: 1.15rem; }
   .painel-topbar .painel-topbar__aba:not(.is-ativa) { min-width: 3rem; }
   .painel-topbar__ico svg { width: 1.8rem; height: 1.8rem; }
+}
+
+/* =====================================================================
+   TROCA DE PÁGINA, TERCEIRA VERSÃO (01/12/2026)
+   1) A aba ativa é um elemento próprio na transição: ao mudar de página a
+      pílula desliza (e muda de tamanho) do item antigo pro novo, em vez de
+      uma sumir e outra aparecer.
+   2) A página antiga e a nova se dissolvem juntas (sem vão em branco no
+      meio) e o conteúdo entra com um deslocamento mínimo.
+   ===================================================================== */
+.painel-topbar .painel-topbar__aba.is-ativa { view-transition-name: painel-aba; }
+::view-transition-group(painel-aba) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(painel-aba), ::view-transition-new(painel-aba) { animation-duration: 300ms; animation-timing-function: ease; }
+::view-transition-old(root) { animation: painel-dissolve-sai 240ms ease both; }
+::view-transition-new(root) { animation: painel-dissolve-entra 240ms ease both; }
+@keyframes painel-dissolve-sai { to { opacity: 0; } }
+@keyframes painel-dissolve-entra { from { opacity: 0; } }
+@keyframes painel-revela { from { opacity: 0; transform: translateY(6px); } }
+.painel-shell :is(.painel-cabeca, .painel-guia, .painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-com-sumario > .painel-sumario) { animation-duration: 420ms; }
+.painel-shell .painel-cabeca { animation-delay: 0ms; }
+.painel-shell .painel-guia { animation-delay: 30ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-sumario) { animation-delay: 60ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-card):nth-child(2) { animation-delay: 100ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-card):nth-child(3) { animation-delay: 140ms; }
+.painel-shell :is(.painel-item, .painel-texto, .painel-pagina, .painel-card):nth-child(n+4) { animation-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(painel-aba), ::view-transition-old(painel-aba), ::view-transition-new(painel-aba) { animation: none; }
+}
+
+/* sem vão em branco entre uma página e outra: quem faz a dissolução é a
+   própria transição (a antiga some enquanto a nova aparece); o conteúdo só
+   sobe uns pixels, sem partir do transparente. Navegador sem a API: entrada
+   com fade, como antes. */
+@keyframes painel-revela { from { transform: translateY(6px); } }
+@supports not (view-transition-name: x) {
+  @keyframes painel-revela { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* O fundo NÃO tem nome na transição: um elemento com nome é pintado por cima
+   da página inteira durante a troca e escondia o conteúdo (vão em branco). */
+
+/* =====================================================================
+   TROCA MAIS RÁPIDA E LEVE (01/12/2026)
+   Menos tempo de animação, sem escalonamento (nada espera a vez), desfoque
+   menor nos vidros (o raio grande é o que mais pesa no celular) e esqueleto
+   no lugar do "Carregando…", pra a tela não pular quando os dados chegam.
+   ===================================================================== */
+::view-transition-group(painel-aba) { animation-duration: 340ms; }
+::view-transition-old(painel-aba), ::view-transition-new(painel-aba) { animation-duration: 200ms; }
+::view-transition-old(root) { animation-duration: 110ms; animation-timing-function: ease-out; }
+::view-transition-new(root) { animation-duration: 150ms; animation-timing-function: ease-out; }
+
+.painel-shell :is(.painel-cabeca, .painel-guia, .painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-sumario) {
+  animation-duration: 260ms; animation-delay: 0ms !important;
+}
+@keyframes painel-revela { from { transform: translateY(4px); } }
+@supports not (view-transition-name: x) {
+  @keyframes painel-revela { from { opacity: 0; transform: translateY(6px); } }
+}
+
+/* vidros com raio menor */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .painel-topbar { -webkit-backdrop-filter: blur(22px) saturate(1.4) brightness(1.06); backdrop-filter: blur(22px) saturate(1.4) brightness(1.06); }
+}
+@media (max-width: 959px) {
+  .painel-topbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .painel-topbar::before { -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+  .painel-topbar .painel-topbar__nav { -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+}
+
+/* esqueleto de carregamento */
+#carregando {
+  position: relative; min-height: 22rem; overflow: hidden; border: 0; border-radius: 1.8rem; color: transparent; font-size: 0;
+  background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px var(--painel-linha), var(--painel-sombra);
+}
+#carregando::before {
+  content: ""; position: absolute; inset: 2.2rem; border-radius: 1rem;
+  background:
+    linear-gradient(rgba(var(--navy-rgb), 0.07) 0 0) 0 0 / 10.4rem 6.4rem no-repeat,
+    linear-gradient(rgba(var(--navy-rgb), 0.07) 0 0) 12.4rem 0.4rem / min(46%, 36rem) 1.6rem no-repeat,
+    linear-gradient(rgba(var(--navy-rgb), 0.05) 0 0) 12.4rem 3.2rem / min(30%, 24rem) 1.2rem no-repeat,
+    linear-gradient(rgba(var(--navy-rgb), 0.05) 0 0) 0 9.6rem / 100% 1px no-repeat,
+    linear-gradient(rgba(var(--navy-rgb), 0.07) 0 0) 0 12.4rem / 10.4rem 6.4rem no-repeat,
+    linear-gradient(rgba(var(--navy-rgb), 0.07) 0 0) 12.4rem 12.8rem / min(40%, 32rem) 1.6rem no-repeat,
+    linear-gradient(rgba(var(--navy-rgb), 0.05) 0 0) 12.4rem 15.6rem / min(26%, 20rem) 1.2rem no-repeat;
+}
+#carregando::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+  transform: translateX(-100%); animation: painel-brilho 1.3s ease-in-out infinite;
+}
+@keyframes painel-brilho { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { #carregando::after { animation: none; } }
+
+/* =====================================================================
+   TROCA DE PÁGINA, VERSÃO FINAL (01/12/2026)
+   O que deixava com cara amadora (visto quadro a quadro): a página velha e
+   a nova apareciam sobrepostas, meio transparentes (letras de uma em cima
+   da outra), e o nome dentro da pílula esticava enquanto ela mudava de
+   tamanho. Agora são camadas separadas, em sequência:
+     - fundo, barra do alto e nav: parados, nada pisca;
+     - conteúdo: o antigo sai rápido, e só então o novo entra subindo;
+     - pílula da aba: desliza sem o texto; o nome novo aparece no fim.
+   ===================================================================== */
+.painel-shell { view-transition-name: painel-conteudo; }
+@media (max-width: 959px) { .painel-topbar { view-transition-name: painel-topo; } }
+
+/* o que fica parado */
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(painel-nav), ::view-transition-group(painel-topo), ::view-transition-group(painel-conteudo) { animation: none; }
+::view-transition-old(painel-nav), ::view-transition-old(painel-topo) { display: none; }
+::view-transition-new(painel-nav), ::view-transition-new(painel-topo) { animation: none; }
+::view-transition-group(painel-nav), ::view-transition-group(painel-topo), ::view-transition-group(painel-aba) { z-index: 3; }
+::view-transition-group(painel-conteudo) { z-index: 1; }
+
+/* conteúdo: sai, depois entra */
+::view-transition-old(painel-conteudo), ::view-transition-new(painel-conteudo) {
+  width: 100%; height: auto; object-fit: none; object-position: top center; mix-blend-mode: normal;
+}
+::view-transition-old(painel-conteudo) { animation: painel-conteudo-sai 120ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(painel-conteudo) { animation: painel-conteudo-entra 340ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both; }
+@keyframes painel-conteudo-sai { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes painel-conteudo-entra { from { opacity: 0; transform: translateY(10px); } }
+
+/* pílula: desliza; o nome não estica (imagem no tamanho natural, centrada) */
+::view-transition-group(painel-aba) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-old(painel-aba), ::view-transition-new(painel-aba) { width: 100%; height: 100%; object-fit: none; object-position: center; mix-blend-mode: normal; }
+::view-transition-old(painel-aba) { animation: painel-some-rapido 90ms linear both; }
+::view-transition-new(painel-aba) { animation: painel-aparece-no-fim 160ms ease-out 200ms both; }
+@keyframes painel-some-rapido { to { opacity: 0; } }
+@keyframes painel-aparece-no-fim { from { opacity: 0; } }
+
+/* com a transição, os blocos não animam de novo por dentro */
+@supports (view-transition-name: x) {
+  .painel-shell :is(.painel-cabeca, .painel-guia, .painel-item, .painel-texto, .painel-pagina, .painel-vazio, .painel-card, .painel-sumario) { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+/* a pílula mantém a cor enquanto desliza: o fundo fica no próprio grupo da
+   transição; só o ícone e o nome trocam por cima */
+::view-transition-group(painel-aba) {
+  border-radius: 14px; background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 33, 82, 0.06), inset 0 0 0 1px rgba(var(--navy-rgb), 0.07);
+}
+@media (max-width: 959px) {
+  ::view-transition-group(painel-aba) {
+    border-radius: 1.6rem; background: linear-gradient(180deg, #0050B3 0%, #003E8E 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 16px -10px rgba(var(--navy-rgb), 0.7);
+  }
 }
