@@ -1594,3 +1594,33 @@ body.painel:has(> .painel-topbar)::before {
 @media (max-width: 719px) {
   .painel-lista .painel-item__acoes:has(> :nth-child(3)) { justify-content: start; }
 }
+
+/* =====================================================================
+   CABEÇALHO DAS TELAS REFINADO (01/12/2026)
+   Selo, título e frase numa coluna só; o botão principal alinhado ao
+   título (não mais solto lá embaixo à direita). Título maior, frase mais
+   leve, e um fio que se apaga separa o cabeçalho do conteúdo.
+   ===================================================================== */
+.painel-cabeca {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3.2rem; row-gap: 0;
+  align-items: center; margin-bottom: 3rem; padding-bottom: 2.6rem; position: relative;
+}
+.painel-cabeca > div:first-child { display: contents; }
+.painel-cabeca > div:first-child > * { grid-column: 1; }
+.painel-cabeca > :not(div:first-child) { grid-column: 2; grid-row: 2; align-self: center; }
+.painel-cabeca::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(var(--navy-rgb), 0.16), rgba(var(--navy-rgb), 0.05) 60%, transparent);
+}
+.painel-cabeca .overline { margin: 0 0 1rem; font-size: 1.2rem; letter-spacing: 0.16em; }
+.painel-cabeca h1 { font-size: clamp(3rem, 3.2vw, 3.8rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.08; }
+.painel-cabeca p:not(.overline) { margin: 1rem 0 0; max-width: 62rem; font-size: 1.45rem; line-height: 1.6; color: var(--color-navy-mid); text-wrap: pretty; }
+.painel-cabeca p:not(.overline) strong { color: var(--color-ink); font-weight: 600; }
+.painel-cabeca > .btn { min-height: 46px; padding: 0 2rem; }
+.painel-cabeca > .painel-item__acoes { gap: 1rem; }
+
+@media (max-width: 719px) {
+  .painel-cabeca { grid-template-columns: minmax(0, 1fr); margin-bottom: 2.4rem; padding-bottom: 2.2rem; }
+  .painel-cabeca > :not(div:first-child) { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 1.8rem; }
+  .painel-cabeca h1 { font-size: 3rem; }
+}
