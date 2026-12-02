@@ -1511,3 +1511,6 @@ body.painel:has(> .painel-topbar)::before {
   }
 }
 @media (prefers-reduced-motion: reduce) { .painel-topbar .painel-topbar__aba .painel-topbar__ico { transition: none; } }
+
+/* avatar da conta (01/12): foto de rosto com aro fino */
+.painel-conta__avatar { width: 3.4rem; height: 3.4rem; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(var(--navy-rgb), 0.14); }
